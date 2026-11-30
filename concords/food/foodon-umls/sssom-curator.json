@@ -1,0 +1,12 @@
+{
+  "predictions_path": "predictions.sssom.tsv",
+  "positives_path": "positive.sssom.tsv",
+  "negatives_path": "negative.sssom.tsv",
+  "unsure_path": "unsure.sssom.tsv",
+  "purl_base": "https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/",
+  "mapping_set": {
+    "id": "https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/release/foodon-umls.sssom.tsv",
+    "title": "FoodOn to UMLS food concepts",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

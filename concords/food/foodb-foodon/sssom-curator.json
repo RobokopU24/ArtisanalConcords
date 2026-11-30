@@ -1,0 +1,12 @@
+{
+  "predictions_path": "predictions.sssom.tsv",
+  "positives_path": "positive.sssom.tsv",
+  "negatives_path": "negative.sssom.tsv",
+  "unsure_path": "unsure.sssom.tsv",
+  "purl_base": "https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodb-foodon/",
+  "mapping_set": {
+    "id": "https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodb-foodon/release/foodb-foodon.sssom.tsv",
+    "title": "FooDB foods to FoodOn",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

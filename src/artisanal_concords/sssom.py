@@ -49,6 +49,8 @@ class Mapping:
     reviewer_id: str = ""
     confidence: float | None = None
     match_string: str = ""
+    mapping_tool: str = ""
+    predicate_modifier: str = ""
     comment: str = ""
     extra: tuple[tuple[str, str], ...] = field(default=())
 
@@ -59,6 +61,7 @@ _COLUMN_ORDER = (
     "subject_id",
     "subject_label",
     "predicate_id",
+    "predicate_modifier",
     "object_id",
     "object_label",
     "mapping_justification",
@@ -66,6 +69,7 @@ _COLUMN_ORDER = (
     "reviewer_id",
     "confidence",
     "match_string",
+    "mapping_tool",
     "comment",
 )
 assert set(_COLUMN_ORDER) == set(_FIELD_COLUMNS)

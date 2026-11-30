@@ -1,0 +1,28 @@
+# Settings for this curation (read by artisanal_concords.curation). See concords/food/README.md for the guideline.
+name: foodon-umls
+title: FoodOn to UMLS food concepts
+description: >-
+  Hand-curated exact matches from FoodOn food classes to UMLS concepts of semantic type T168 (Food), for Babel.
+# Stable id of the released set; the release file is served at this URL from main.
+mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/release/foodon-umls.sssom.tsv
+# CC BY 4.0, matching FoodOn's license, since rows carry FoodOn labels.
+license: https://creativecommons.org/licenses/by/4.0/
+# Babel's prefixes and their Biolink expansions.
+curie_map:
+  FOODON: http://purl.obolibrary.org/obo/FOODON_
+  UMLS: http://identifiers.org/umls/
+# Scope: Babel decides which pipeline owns a CUI; this set only ever names these prefixes.
+subject_prefixes: [FOODON]
+object_prefixes: [UMLS]
+sources:
+  foodon:
+    version: "2026-09-20"
+    # FoodOn tags no GitHub release for 2026-09-20; this is the commit that published it (versionIRI .../2026-09-20/).
+    url: https://raw.githubusercontent.com/FoodOntology/foodon/cd73540243a84bcd511a500d9a497d12d7dc02f6/foodon.owl
+  umls:
+    version: 2026AA
+    # Licensed: read from a local Metathesaurus META directory (MRCONSO.RRF, MRSTY.RRF), passed to generate.py.
+    semantic_types: [T168]
+publish:
+  repo: mapping-commons/food-mappings
+  path: mappings/foodon-umls.sssom.tsv

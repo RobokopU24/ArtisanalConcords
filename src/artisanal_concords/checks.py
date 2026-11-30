@@ -27,8 +27,18 @@ REVIEWED_JUSTIFICATIONS = frozenset({"semapv:ManualMappingCuration"})
 
 
 def released(mappings: Iterable[Mapping]) -> list[Mapping]:
-    """Return the rows Babel may use: ``skos:exactMatch`` with a manual-curation justification."""
-    return [m for m in mappings if m.predicate_id == EXACT_MATCH and m.mapping_justification in REVIEWED_JUSTIFICATIONS]
+    """Return the rows Babel may use: ``skos:exactMatch`` with a manual-curation justification, and not negated.
+
+    A row with ``predicate_modifier: Not`` is a recorded rejection ("these are *not* the same"), which SSSOM Curator
+    writes to ``negative.sssom.tsv`` with the same predicate and justification as an acceptance.
+    """
+    return [
+        m
+        for m in mappings
+        if m.predicate_id == EXACT_MATCH
+        and m.mapping_justification in REVIEWED_JUSTIFICATIONS
+        and m.predicate_modifier != "Not"
+    ]
 
 
 def check_metadata(metadata: dict) -> list[str]:

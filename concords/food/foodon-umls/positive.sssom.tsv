@@ -1,0 +1,12 @@
+#mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/positive.sssom.tsv
+#mapping_set_title: FoodOn to UMLS food concepts (positive)
+#license: https://creativecommons.org/licenses/by/4.0/
+#curie_map:
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+#  owl: http://www.w3.org/2002/07/owl#
+#  rdfs: http://www.w3.org/2000/01/rdf-schema#
+#  orcid: https://orcid.org/
+#  FOODON: http://purl.obolibrary.org/obo/FOODON_
+#  UMLS: http://identifiers.org/umls/
+subject_id	predicate_id	object_id	mapping_justification

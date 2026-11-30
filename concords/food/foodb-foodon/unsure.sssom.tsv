@@ -1,0 +1,12 @@
+#mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodb-foodon/unsure.sssom.tsv
+#mapping_set_title: FooDB foods to FoodOn (unsure)
+#license: https://creativecommons.org/licenses/by/4.0/
+#curie_map:
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+#  owl: http://www.w3.org/2002/07/owl#
+#  rdfs: http://www.w3.org/2000/01/rdf-schema#
+#  orcid: https://orcid.org/
+#  foodb.food: http://foodb.ca/foods/
+#  FOODON: http://purl.obolibrary.org/obo/FOODON_
+subject_id	predicate_id	object_id	mapping_justification
