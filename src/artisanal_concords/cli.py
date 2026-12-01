@@ -4,17 +4,16 @@
 - ``artisanal-status DIR...``: row counts for each curation directory.
 - ``artisanal-release DIR [--version V]``: build a curation's release file from its accepted rows.
 - ``artisanal-publish DIR CLONE``: copy a release into a local clone of its publish target and commit on a branch.
-- ``artisanal-curate DIR --orcid ORCID``: run SSSOM Curator's web app on a curation, saving every decision as it's
-  made, with links going through the local resolver (``resolver.py``) so each prefix opens a readable page.
+- ``artisanal-curate DIR --orcid ORCID``: run SSSOM Curator's web app on a curation, saving each decision as it's
+  made (``curate.py``), with links going through the local resolver (``resolver.py``).
 """
 
 import argparse
-import subprocess
 import sys
 
 from artisanal_concords.checks import check_mapping_set, multi_partner_groups, released
 from artisanal_concords.curation import publish, release, status
-from artisanal_concords.resolver import DEFAULT_PORT, start_resolver
+from artisanal_concords.resolver import DEFAULT_PORT
 from artisanal_concords.sssom import read_sssom
 
 
@@ -75,23 +74,20 @@ def publish_main(argv: list[str] | None = None) -> int:
 
 def curate_main(argv: list[str] | None = None) -> int:
     """``artisanal-curate``."""
-    parser = argparse.ArgumentParser(description="Run SSSOM Curator's web app on a curation, with per-prefix links.")
+    from artisanal_concords.curate import APP_PORT, run
+
+    parser = argparse.ArgumentParser(description="Run SSSOM Curator's web app on a curation, saving each decision.")
     parser.add_argument("directory")
     parser.add_argument("--orcid", required=True, help="your ORCID, recorded on every decision")
+    parser.add_argument("--port", type=int, default=APP_PORT)
     parser.add_argument("--resolver-port", type=int, default=DEFAULT_PORT)
-    args, app_args = parser.parse_known_args(argv)
-    server = start_resolver(args.resolver_port)
-    host, port = server.server_address[:2]
-    command = [sys.executable, "-m", "sssom_curator", "-p", args.directory, "web", "--orcid", args.orcid]
-    # Save every decision as it's made: the app otherwise holds decisions in memory until Save, and quitting without
-    # saving silently loses them (36 were lost that way and had to be replayed from its request log).
-    command += ["--resolver-base", f"http://{host}:{port}", "--eager-persist", *app_args]
+    parser.add_argument("--no-open", action="store_true", help="don't open a browser tab")
+    args = parser.parse_args(argv)
     try:
-        return subprocess.run(command).returncode
+        run(args.directory, args.orcid, args.port, args.resolver_port, open_browser=not args.no_open)
     except KeyboardInterrupt:
-        return 0
-    finally:
-        server.shutdown()
+        pass
+    return 0
 
 
 if __name__ == "__main__":

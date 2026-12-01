@@ -44,6 +44,8 @@ curations follow.
 - `candidates.py`: exact name-match candidates with each row's ambiguity in its `comment`.
 - `sources/`: loaders shared across curations (FoodOn, UMLS, FooDB and FoodMapr).
 - `food.py`: prediction logic for the food curations.
+- `curate.py`: runs the curation app with a converter built from the curation's own prefixes, so saving after every
+  click is fast (about 0.04 s a click instead of about 1 s with the whole Bioregistry).
 - `resolver.py`: a local link resolver choosing a Bioregistry provider per prefix (FoodOn → OLS), since the curation
   app builds every link from one base URL.
 - Commands: `artisanal-curate`, `artisanal-check`, `artisanal-status`, `artisanal-release`, `artisanal-publish`.
