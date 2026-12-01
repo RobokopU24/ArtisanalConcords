@@ -119,6 +119,7 @@ uv run artisanal-status concords/food/foodon-umls
 uv run artisanal-release concords/food/foodon-umls
 ```
 
-`artisanal-curate` saves every decision as it is made. The app has no undo: fix a saved decision by editing the
+Press Save often: the app keeps decisions in memory until then, and quitting without saving loses them. It has no
+undo: fix a saved decision by editing the
 decision files, then restart the app. Don't run `generate.py` while the app is running, because the app keeps its own
 copy of the predictions and writes it back.
