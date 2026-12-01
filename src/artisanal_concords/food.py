@@ -9,6 +9,7 @@ several tools. Accepted rows get their own confidence from the curator.
 """
 
 import dataclasses
+import re
 from collections import defaultdict
 
 from artisanal_concords.candidates import lexical_candidates
@@ -33,6 +34,29 @@ MAPPING_CHAINING = "semapv:MappingChaining"
 MAX_TAXON_ONLY_CANDIDATES = 3
 
 
+# Words that make a different product, dropped from foodon-umls predictions when only one side says them. FDA product
+# labels (UMLS source MTHSPL) file a bare fruit name inside flavor concepts ("Grape" in "Grape Flavor"), so an
+# exact-name match proposes the flavor for the fruit; extracts arrive the same way ("raspberry extract" for
+# "raspberry (raw)"). A row where both sides say the word ("rum flavor" -> "Rum Flavor") is kept.
+ONE_SIDED_WORDS = {
+    "flavor": re.compile(r"\bflavou?r", re.IGNORECASE),
+    "extract": re.compile(r"\bextract", re.IGNORECASE),
+}
+
+
+def one_sided_word(foodon_names: list[str], umls_label: str) -> str | None:
+    """The first ``ONE_SIDED_WORDS`` word that the UMLS label or the FoodOn names say and the other side doesn't.
+
+    The FoodOn side counts as saying a word if its label or any exact synonym does; the UMLS side is its preferred
+    name.
+    """
+    for word, pattern in ONE_SIDED_WORDS.items():
+        in_foodon = any(pattern.search(n) for n in foodon_names)
+        if in_foodon != bool(pattern.search(umls_label)):
+            return word
+    return None
+
+
 def _rank(branch: str, n_partners: int, n_tools: int) -> float:
     """Ranking score in (0, 1]: branch weight, discounted for ambiguity, raised for agreement between tools."""
     ambiguity = 1.0 / n_partners
@@ -48,25 +72,41 @@ def _partner_counts(rows: list[Mapping]) -> tuple[dict[str, int], dict[str, int]
     return by_subject, by_object
 
 
-def predict_foodon_umls(foodon: FoodOn, umls: UmlsConcepts) -> list[Mapping]:
-    """FoodOn class (subject) -> UMLS food concept (object), by exact normalized name.
+def predict_foodon_umls(foodon: FoodOn, umls: UmlsConcepts) -> tuple[list[Mapping], list[Mapping]]:
+    """FoodOn class (subject) -> UMLS food concept (object), by exact normalized name. Returns ``(kept, dropped)``.
 
     UMLS names include every English atom of the concept, so a match through its MeSH or NCIt name counts. The object
-    label is the concept's UMLS preferred name.
+    label is the concept's UMLS preferred name. Rows where a flavor or extract word is on one side only
+    (``one_sided_word()``) are dropped, with the word in their comment, so a generator can list them.
     """
-    rows = lexical_candidates(foodon.names, umls.names, foodon.labels, umls.labels)
-    by_subject, by_object = _partner_counts(rows)
+    names_by_class = defaultdict(list)
+    for c, name in foodon.names:
+        names_by_class[c].append(name)
+
+    kept, dropped = [], []
+    for m in lexical_candidates(foodon.names, umls.names, foodon.labels, umls.labels):
+        word = one_sided_word(names_by_class[m.subject_id], m.object_label)
+        if word:
+            dropped.append(dataclasses.replace(m, comment=f"dropped: '{word}' on one side only"))
+        else:
+            kept.append(m)
+
+    by_subject, by_object = _partner_counts(kept)
     ranked = []
-    for m in rows:
+    for m in kept:
         branch = foodon.branch[m.subject_id]
+        n_objects, n_subjects = by_subject[m.subject_id], by_object[m.object_id]
         ranked.append(
             dataclasses.replace(
                 m,
-                confidence=_rank(branch, max(by_subject[m.subject_id], by_object[m.object_id]), 1),
-                comment=f"{m.comment}; FoodOn branch: {branch}",
+                confidence=_rank(branch, max(n_objects, n_subjects), 1),
+                comment=(
+                    f"subject matches {n_objects} object(s); object matches {n_subjects} subject(s); "
+                    f"FoodOn branch: {branch}"
+                ),
             )
         )
-    return ranked
+    return ranked, dropped
 
 
 def predict_foodb_foodon(

@@ -39,9 +39,12 @@ def main() -> None:
     umls = load_umls(args.umls_meta, tuple(sources["umls"]["semantic_types"]))
     logger.info("FoodOn classes: %d; UMLS concepts: %d", len(foodon.labels), len(umls.cuis))
 
-    rows = predict_foodon_umls(foodon, umls)
+    rows, dropped = predict_foodon_umls(foodon, umls)
     counts = write_predictions(HERE, rows)
     logger.info("predictions: %s", counts)
+    logger.info("dropped %d candidates with a flavor or extract word on one side only:", len(dropped))
+    for m in dropped:
+        logger.info("  %s %s -> %s %s (%s)", m.subject_id, m.subject_label, m.object_id, m.object_label, m.comment)
 
     logger.info("labels filled in decision files: %d", fill_labels(HERE, foodon.labels, umls.labels))
 

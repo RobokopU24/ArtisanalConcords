@@ -35,7 +35,8 @@ def test_predict_foodon_umls_ranks_food_products_first():
         names=[("UMLS:C0003638", "Apricot")],
         labels={"UMLS:C0003638": "Apricots"},
     )
-    rows = predict_foodon_umls(foodon_fixture(), umls)
+    rows, dropped = predict_foodon_umls(foodon_fixture(), umls)
+    assert dropped == []
     by_subject = {m.subject_id: m for m in rows}
     assert set(by_subject) == {"FOODON:00003476", "FOODON:03411529", "FOODON:03301701"}
     assert all(m.object_label == "Apricots" for m in rows)
@@ -79,3 +80,21 @@ def test_taxon_only_candidates_are_capped():
         f.taxa[c] = {"NCBITaxon:1"}
     foods = [FoodbFood("foodb.food:FOOD00001", "Unnamed", "", "NCBITaxon:1")]
     assert predict_foodb_foodon(foods, [], f) == []
+
+
+def test_predict_foodon_umls_drops_one_sided_flavor_and_extract():
+    f = foodon_fixture()
+    f.labels["FOODON:00009001"] = "rum flavor"
+    f.branch["FOODON:00009001"] = "food_product"
+    f.names = sorted(f.names + [("FOODON:00009001", "rum flavor")])
+    umls = UmlsConcepts(
+        cuis={"UMLS:C1365537", "UMLS:C9", "UMLS:C8"},
+        # MTHSPL files a bare "Apricot" atom in the flavor concept; the extract concept likewise.
+        names=[("UMLS:C1365537", "Apricot"), ("UMLS:C9", "apricot"), ("UMLS:C8", "Rum Flavor")],
+        labels={"UMLS:C1365537": "Apricot Flavor", "UMLS:C9": "apricot extract", "UMLS:C8": "Rum Flavor"},
+    )
+    kept, dropped = predict_foodon_umls(f, umls)
+    assert {(m.subject_id, m.object_id) for m in kept} == {("FOODON:00009001", "UMLS:C8")}
+    assert {m.object_id for m in dropped} == {"UMLS:C1365537", "UMLS:C9"}
+    assert all("on one side only" in m.comment for m in dropped)
+    assert kept[0].comment == "subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product"
