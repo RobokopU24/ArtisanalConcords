@@ -145,7 +145,14 @@ def test_status_and_release(tmp_path):
         d / "positive.sssom.tsv", {}, [row("a:1", "b:1"), row("a:2", "b:2", justification="semapv:LexicalMatching")]
     )
     write_sssom(d / "predictions.sssom.tsv", {}, [row("a:9", "b:9")])
-    assert status(d) == {"predictions": 1, "positive": 2, "negative": 0, "unsure": 0, "releasable": 1}
+    assert status(d) == {
+        "predictions": 1,
+        "positive": 2,
+        "negative": 0,
+        "unsure": 0,
+        "releasable": 1,
+        "multi_partner": 0,
+    }
 
     out = release(d, version="2026-12-01")
     assert out == d / "release" / "a-b.sssom.tsv"
@@ -158,14 +165,31 @@ def test_status_and_release(tmp_path):
 
 def test_release_blocked_by_problems(tmp_path):
     d = make_curation(tmp_path)
-    write_sssom(d / "positive.sssom.tsv", {}, [row("a:1", "b:1"), row("a:1", "b:2"), row("b:7", "b:3", author="")])
+    write_sssom(d / "positive.sssom.tsv", {}, [row("a:1", "b:1"), row("b:7", "b:3", author="")])
     with pytest.raises(ValueError, match="release blocked") as err:
         release(d)
     message = str(err.value)
-    assert "subject A:1 maps to 2 objects" in message
     assert "names no author_id" in message
     assert "subject prefix 'B' is outside the set's scope" in message
     assert not (d / "release").exists()
+
+
+def test_release_reports_multi_partner_groups_without_blocking(tmp_path):
+    d = make_curation(tmp_path)
+    rows = [
+        row("a:1", "b:1", subject_label="mango", object_label="Mango fruit"),
+        row("a:2", "b:1", subject_label="mango (raw)", object_label="Mango fruit"),
+        row("a:3", "b:3"),
+    ]
+    write_sssom(d / "positive.sssom.tsv", {}, rows)
+    assert status(d)["multi_partner"] == 1
+    out = release(d, version="v1")
+    assert len(read_sssom(out)[1]) == 3
+    report = (d / "release" / "a-b.multi-partner.tsv").read_text().splitlines()
+    assert report == [
+        "side\tcurie\tlabel\tn_partners\tpartners",
+        "object\tB:1\tMango fruit\t2\tA:1 mango | A:2 mango (raw)",
+    ]
 
 
 def test_publish_commits_on_a_branch(tmp_path):

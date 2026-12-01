@@ -1,15 +1,17 @@
 """Checks every mapping set must pass, and the rule for which rows are released to Babel.
 
 Each ``check_*`` function returns a list of human-readable problems (empty when the set passes), so a caller can
-report them all at once rather than stopping at the first. ``check_mapping_set()`` runs every check.
+report them all at once rather than stopping at the first. ``check_mapping_set()`` runs every blocking check;
+``multi_partner_groups()`` reports, without blocking, identifiers accepted with more than one partner.
 
 Babel merges released rows transitively with ``glom()``, so the rules here are stricter than SSSOM's:
 
 - Only reviewed ``skos:exactMatch`` rows are released (``released()``). Lexical or predicted candidates may sit in the
   same file for review, but never reach a build. Babel's earlier MP work loaded ``closeMatch``/``relatedMatch`` rows
   with a confidence cut-off and merged "accessory spleen" with "Polysplenia" (Babel ``docs/sources/MP/mappings.md``).
-- Released rows must be 1:1. A subject mapped to two objects (or the reverse) would fuse two cliques in Babel, and a
-  many-to-one mapping usually means one side names a family and the other its members.
+- Released rows need not be 1:1, but every identifier with more than one partner is reported. Sources have genuine
+  duplicates (UMLS has two "papaya" concepts), so 1:1 can't be enforced; but Babel merges transitively, so each group
+  is a merge Babel should see, and Babel's own unique-prefix rules decide what to do with it.
 - Released rows must name who curated them, so a wrong mapping can be traced and fixed here rather than in Babel.
 """
 
@@ -72,19 +74,19 @@ def check_duplicates(mappings: Iterable[Mapping]) -> list[str]:
     return [f"duplicate row {s} {p} {o} ({n} times)" for (s, p, o), n in sorted(counts.items()) if n > 1]
 
 
-def check_one_to_one(mappings: Iterable[Mapping]) -> list[str]:
-    """Problems with released rows that map one identifier to more than one partner, in either direction."""
+def multi_partner_groups(mappings: Iterable[Mapping]) -> list[tuple[str, str, list[str]]]:
+    """Identifiers that released rows give more than one partner, as ``(side, curie, sorted partners)``.
+
+    ``side`` is ``"subject"`` or ``"object"``. Sorted by side then CURIE. Not a blocking check: see the module
+    docstring.
+    """
     by_subject, by_object = defaultdict(set), defaultdict(set)
     for m in released(mappings):
         by_subject[m.subject_id].add(m.object_id)
         by_object[m.object_id].add(m.subject_id)
-    problems = [
-        f"subject {s} maps to {len(o)} objects: {', '.join(sorted(o))}" for s, o in by_subject.items() if len(o) > 1
-    ]
-    problems += [
-        f"object {o} maps to {len(s)} subjects: {', '.join(sorted(s))}" for o, s in by_object.items() if len(s) > 1
-    ]
-    return sorted(problems)
+    groups = [("subject", s, sorted(o)) for s, o in by_subject.items() if len(o) > 1]
+    groups += [("object", o, sorted(s)) for o, s in by_object.items() if len(s) > 1]
+    return sorted(groups)
 
 
 def check_reviewers(mappings: Iterable[Mapping]) -> list[str]:
@@ -123,13 +125,12 @@ def check_mapping_set(
     subject_prefixes: Iterable[str] | None = None,
     object_prefixes: Iterable[str] | None = None,
 ) -> list[str]:
-    """Run every check and return all problems found."""
+    """Run every blocking check and return all problems found."""
     return (
         check_metadata(metadata)
         + check_curies(mappings)
         + check_curie_map(metadata, mappings)
         + check_duplicates(mappings)
-        + check_one_to_one(mappings)
         + check_reviewers(mappings)
         + check_scope(mappings, subject_prefixes, object_prefixes)
     )

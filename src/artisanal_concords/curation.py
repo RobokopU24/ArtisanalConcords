@@ -30,7 +30,7 @@ from pathlib import Path
 
 import yaml
 
-from artisanal_concords.checks import check_mapping_set, released
+from artisanal_concords.checks import check_mapping_set, multi_partner_groups, released
 from artisanal_concords.sssom import Mapping, read_sssom, write_sssom
 
 CONFIG_FILENAME = "curation.yaml"
@@ -208,15 +208,17 @@ def status(directory: str | Path) -> dict[str, int]:
     counts = {"predictions": len(predictions)}
     counts.update({f.split(".")[0]: len(rows) for f, rows in decisions.items()})
     counts["releasable"] = len(released(decisions["positive.sssom.tsv"]))
+    counts["multi_partner"] = len(multi_partner_groups(decisions["positive.sssom.tsv"]))
     return counts
 
 
 def release(directory: str | Path, version: str | None = None) -> Path:
     """Build ``release/<name>.sssom.tsv`` from the accepted rows, after every check passes.
 
-    Only ``checks.released()`` rows are written, with CURIEs converted to Babel's prefixes. The checks run on those
-    rows with the curation's declared scope;
-    any problem raises ValueError listing all of them, and nothing is written. ``version`` defaults to today's date.
+    Only ``checks.released()`` rows are written, with CURIEs converted to Babel's prefixes. The blocking checks run
+    on those rows with the curation's declared scope; any problem raises ValueError listing all of them, and nothing
+    is written. Identifiers with more than one accepted partner don't block: they are listed in
+    ``release/<name>.multi-partner.tsv`` beside the release. ``version`` defaults to today's date.
     """
     directory = Path(directory)
     config = load_curation(directory)
@@ -238,7 +240,25 @@ def release(directory: str | Path, version: str | None = None) -> Path:
     out = directory / "release" / f"{config['name']}.sssom.tsv"
     out.parent.mkdir(exist_ok=True)
     write_sssom(out, metadata, rows)
+    write_multi_partner_report(out.with_name(f"{config['name']}.multi-partner.tsv"), rows)
     return out
+
+
+def write_multi_partner_report(path: Path, rows: list[Mapping]) -> None:
+    """Write the identifiers ``rows`` give more than one partner, one per line, with labels, for Babel to review.
+
+    Columns: side, curie, label, n_partners, partners (``curie label`` joined by `` | ``). Written (with only a
+    header) even when there are none, so a release always says so.
+    """
+    labels = {}
+    for m in rows:
+        labels.setdefault(m.subject_id, m.subject_label)
+        labels.setdefault(m.object_id, m.object_label)
+    with open(path, "w", encoding="utf-8") as out:
+        out.write("side\tcurie\tlabel\tn_partners\tpartners\n")
+        for side, curie, partners in multi_partner_groups(rows):
+            joined = " | ".join(f"{p} {labels.get(p, '')}".strip() for p in partners)
+            out.write(f"{side}\t{curie}\t{labels.get(curie, '')}\t{len(partners)}\t{joined}\n")
 
 
 def publish(directory: str | Path, clone: str | Path) -> str:

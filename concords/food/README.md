@@ -14,17 +14,23 @@ automated, error-prone mapping ([NCATSTranslator/Babel#524](https://github.com/N
 ## Curation guideline
 
 These rules apply to every food curation. A row is accepted only when the two terms name the same thing, because Babel
-merges accepted rows into one clique.
+merges accepted rows into one clique. More than one accepted partner for a term is fine (rule 2 produces it, and sources
+have duplicates of their own); each such group is listed in the release's `multi-partner.tsv` for Babel to see.
 
 1. **Map to the food, not the organism or the part.** FoodOn often has several classes for one common name:
    [`FOODON:03411529`](http://purl.obolibrary.org/obo/FOODON_03411529) "apricot tree" (organism),
    [`FOODON:00003476`](http://purl.obolibrary.org/obo/FOODON_00003476) "apricot" (food product) and
-   [`FOODON:03301701`](http://purl.obolibrary.org/obo/FOODON_03301701) "apricot (raw)". A food concept maps to the
-   generic food-product class, here "apricot". Reject the organism and the plant or animal part.
-2. **Map to the generic product, not a preparation state**, unless the other side names that state too. "Apricot"
-   maps to "apricot", not "apricot (raw)" or "apricot (dried)"; "dried apricot" maps to "apricot (dried)".
-3. **One partner each way.** Accepted rows must be 1:1 (the release fails otherwise). If two FoodOn classes both
-   fit, accept the more generic and reject the other; if neither is clearly right, mark the row unsure.
+   [`FOODON:03301701`](http://purl.obolibrary.org/obo/FOODON_03301701) "apricot (raw)". Reject the organism ("...
+   plant", "... tree") and a plant or animal part named as a part.
+2. **Qualifiers that keep the food the same food match.** "(raw)", "(whole or pieces)", "(fresh)", "(shell on)" and
+   the like describe the food as bought or eaten, so "apricot (raw)" matches UMLS "Apricot" exactly, and so does
+   "apricot". Apply this the same way whether or not FoodOn also has an unqualified class: about 30% of FoodOn's
+   qualified food classes have none ("date (fruit)", "kale (whole or pieces)"), and a rule that depended on it
+   couldn't be applied consistently.
+3. **Qualifiers that make a different product only match when the other side says so too.** "(dried)", "(ground)",
+   "(canned)", "(frozen)", "(cooked)", juice, oil, flour, powder: "dried apricot" matches "apricot (dried)"; plain
+   "Apricot" does not. The same goes for flavors and extracts on either side: UMLS "Grape Flavor" is not "grape (raw)",
+   even though FDA product labels put a bare "Grape" atom in that concept.
 4. **Species-level FooDB foods** ("Kiwi", with a scientific name) map to the FoodOn food product made from that
    species, following rule 1.
 5. **Branded and prepared products** (enteral formulas, dishes) only match a FoodOn class that names that product.

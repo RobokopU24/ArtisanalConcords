@@ -25,7 +25,8 @@ Each curation is one pairwise mapping set in its own directory, grouped by domai
    `positive`, `negative` (with `predicate_modifier: Not`) or `unsure`, recording the curator's ORCID. Curation is
    committed in batches on a branch and merged by pull request.
 3. **Release.** `artisanal-release` writes `release/<name>.sssom.tsv` from the accepted rows, only if every check
-   passes (1:1, declared scope, curator recorded, well-formed CURIEs). Babel pins a tag of this repo.
+   passes (declared scope, curator recorded, well-formed CURIEs, no duplicate rows), and lists every identifier with more
+   than one accepted partner in `release/<name>.multi-partner.tsv`. Babel pins a tag of this repo.
 4. **Publish.** `artisanal-publish` commits a release into a local clone of its target (a
    [mapping-commons](https://github.com/mapping-commons) repository), for a person to push and open a pull request.
 
@@ -59,7 +60,9 @@ uv run artisanal-status concords/*/*/
 ## Ground rules
 
 - Only rows a person has reviewed are released for Babel to use. Lexical or predicted candidates may live here, but are kept separate and marked with their `mapping_justification`.
-- Released rows are 1:1 and name an `author_id` or `reviewer_id` (an ORCID), so a wrong mapping can be traced and fixed here.
+- Released rows name an `author_id` or `reviewer_id` (an ORCID), so a wrong mapping can be traced and fixed here.
+- Released rows need not be 1:1: sources have genuine duplicates, so it can't be enforced. Every identifier with more
+  than one accepted partner is reported beside the release, since Babel merges transitively.
 - A column that is not a standard SSSOM slot must be declared in the metadata's `extension_definitions`, and must not reuse a standard slot's name: sssom-py drops a row whose value doesn't fit the standard slot, with only a log warning.
 - UMLS is licensed and read from a local copy. Rows carry CUIs and each concept's UMLS preferred name, as Babel's
   published compendia already do.

@@ -12,7 +12,7 @@ import argparse
 import subprocess
 import sys
 
-from artisanal_concords.checks import check_mapping_set, released
+from artisanal_concords.checks import check_mapping_set, multi_partner_groups, released
 from artisanal_concords.curation import publish, release, status
 from artisanal_concords.resolver import DEFAULT_PORT, start_resolver
 from artisanal_concords.sssom import read_sssom
@@ -30,7 +30,11 @@ def main(argv: list[str] | None = None) -> int:
     for path in args.files:
         metadata, mappings = read_sssom(path)
         problems = check_mapping_set(metadata, mappings, args.subject_prefix, args.object_prefix)
-        print(f"{path}: {len(mappings)} rows, {len(released(mappings))} released, {len(problems)} problem(s)")
+        groups = multi_partner_groups(mappings)
+        print(
+            f"{path}: {len(mappings)} rows, {len(released(mappings))} released, {len(problems)} problem(s), "
+            f"{len(groups)} identifier(s) with several partners (not blocking)"
+        )
         for problem in problems:
             print(f"  {problem}")
         failed = failed or bool(problems)
