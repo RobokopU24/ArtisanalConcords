@@ -112,14 +112,17 @@ def ancestors(node: str, parents: dict[str, set[str]]) -> set[str]:
 def classify(node: str, node_ancestors: set[str], has_taxon_link: bool) -> str:
     """The branch a class sits in, checked in order: food product, food material, organism, anatomy, other.
 
-    A food product that derives from an organism is still a food product; a class is an organism only if it sits under
-    NCBITaxon or carries a taxon link without being a food product or material.
+    Only the two food branches are ever prediction candidates (``artisanal_concords.food.FOOD_BRANCHES``); the others
+    describe where the rest of FoodOn sits. A class is an organism only if it sits under NCBITaxon ("watermelon
+    plant" is a subclass of NCBITaxon:3654). A taxon link alone ("in taxon", "derives from") doesn't make one:
+    "beef liver" and "coconut" carry one but are parts and materials. ``has_taxon_link`` is kept for callers but no
+    longer decides the branch.
     """
     if FOOD_PRODUCT in node_ancestors or node == FOOD_PRODUCT:
         return "food_product"
     if FOOD_MATERIAL in node_ancestors or node == FOOD_MATERIAL:
         return "food_material"
-    if has_taxon_link or any(a.startswith("NCBITaxon:") for a in node_ancestors):
+    if any(a.startswith("NCBITaxon:") for a in node_ancestors):
         return "organism"
     if any(root in node_ancestors for root in ANATOMY_ROOTS):
         return "anatomy"

@@ -62,7 +62,7 @@ def test_load_foodon(tmp_path):
     assert set(foodon.labels) == {"FOODON:00002403", "FOODON:00001002", "FOODON:00003476", "FOODON:03411529"}
     assert ("FOODON:00003476", "apricot fruit") in foodon.names
     assert foodon.branch["FOODON:00003476"] == "food_product"
-    assert foodon.branch["FOODON:03411529"] == "organism"
+    assert foodon.branch["FOODON:03411529"] == "other"  # in-taxon only; not under NCBITaxon or food
     assert foodon.branch["FOODON:00002403"] == "food_material"
     assert foodon.taxa["FOODON:00003476"] == {"NCBITaxon:36596"}
     assert foodon.taxa["FOODON:03411529"] == {"NCBITaxon:36596"}
@@ -71,7 +71,8 @@ def test_load_foodon(tmp_path):
 def test_classify_order():
     assert classify("X:1", {"FOODON:00001002", "NCBITaxon:1"}, True) == "food_product"
     assert classify("X:1", {"UBERON:0001062"}, False) == "anatomy"
-    assert classify("X:1", {"PO:0025131"}, True) == "organism"
+    assert classify("X:1", {"PO:0025131"}, True) == "anatomy"  # a taxon link alone isn't an organism
+    assert classify("X:1", {"FOODON:03411283", "NCBITaxon:3654"}, True) == "organism"
     assert classify("X:1", set(), False) == "other"
 
 
