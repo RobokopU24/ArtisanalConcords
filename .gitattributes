@@ -1,0 +1,2 @@
+# SSSOM Curator writes CRLF and our code writes LF; store LF so a rewrite by either diffs only real changes.
+*.sssom.tsv text eol=lf

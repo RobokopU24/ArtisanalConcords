@@ -59,7 +59,8 @@ uv run artisanal-status concords/*/*/
 - Only rows a person has reviewed are released for Babel to use. Lexical or predicted candidates may live here, but are kept separate and marked with their `mapping_justification`.
 - Released rows are 1:1 and name an `author_id` or `reviewer_id` (an ORCID), so a wrong mapping can be traced and fixed here.
 - A column that is not a standard SSSOM slot must be declared in the metadata's `extension_definitions`, and must not reuse a standard slot's name: sssom-py drops a row whose value doesn't fit the standard slot, with only a log warning.
-- UMLS is licensed: committed files carry CUIs, and a UMLS string only from an unrestricted (level-0) source other
-  than NLM's own MTH names, which often copy a restricted string. Generators warn about CUIs left without a label and
-  write full names to `local/` (gitignored) for review.
+- UMLS is licensed and read from a local copy. Rows carry CUIs and each concept's UMLS preferred name, as Babel's
+  published compendia already do.
+- Working files use the prefixes SSSOM Curator writes (Bioregistry's, e.g. `foodon:`, `umls:`); a release converts
+  them to Babel's (`FOODON:`, `UMLS:`) through `babel_prefixes` in `curation.yaml`.
 - Each set states its scope (which prefixes, and for shared vocabularies like UMLS and MeSH, which part of them), since Babel, not this repo, decides which pipeline owns an identifier.

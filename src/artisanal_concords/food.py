@@ -52,10 +52,9 @@ def predict_foodon_umls(foodon: FoodOn, umls: UmlsConcepts) -> list[Mapping]:
     """FoodOn class (subject) -> UMLS food concept (object), by exact normalized name.
 
     UMLS names include every English atom of the concept, so a match through its MeSH or NCIt name counts. The object
-    label is a level-0 UMLS string or empty (``sources.umls``); the match string is FoodOn's own text, since an exact
-    match is the same string on both sides.
+    label is the concept's UMLS preferred name.
     """
-    rows = lexical_candidates(foodon.names, umls.names, foodon.labels, umls.open_labels)
+    rows = lexical_candidates(foodon.names, umls.names, foodon.labels, umls.labels)
     by_subject, by_object = _partner_counts(rows)
     ranked = []
     for m in rows:

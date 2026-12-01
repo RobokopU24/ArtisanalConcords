@@ -7,11 +7,18 @@ description: >-
 mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/release/foodon-umls.sssom.tsv
 # CC BY 4.0, matching FoodOn's license, since rows carry FoodOn labels.
 license: https://creativecommons.org/licenses/by/4.0/
-# Babel's prefixes and their Biolink expansions.
+# Working files use the prefixes SSSOM Curator writes (Bioregistry's); release converts them to Babel's.
 curie_map:
+  foodon: http://purl.obolibrary.org/obo/FOODON_
+  umls: https://uts.nlm.nih.gov/uts/umls/concept/
+babel_prefixes:
+  foodon: FOODON
+  umls: UMLS
+# Babel's prefixes and their Biolink expansions, for the release file.
+release_curie_map:
   FOODON: http://purl.obolibrary.org/obo/FOODON_
   UMLS: http://identifiers.org/umls/
-# Scope: Babel decides which pipeline owns a CUI; this set only ever names these prefixes.
+# Scope, in Babel's prefixes: Babel decides which pipeline owns a CUI; this set only ever names these prefixes.
 subject_prefixes: [FOODON]
 object_prefixes: [UMLS]
 sources:

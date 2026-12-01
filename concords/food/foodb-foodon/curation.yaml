@@ -7,7 +7,15 @@ mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/m
 # CC BY 4.0, matching FoodOn's license, since rows carry FoodOn labels. FooDB names are also carried; FooDB is free
 # for non-commercial use with attribution.
 license: https://creativecommons.org/licenses/by/4.0/
+# Working files use the prefixes SSSOM Curator writes (Bioregistry's); release converts them to Babel's.
 curie_map:
+  foodb.food: https://foodb.ca/foods/
+  foodon: http://purl.obolibrary.org/obo/FOODON_
+babel_prefixes:
+  foodb.food: foodb.food
+  foodon: FOODON
+# Babel's prefixes and their Biolink expansions, for the release file.
+release_curie_map:
   foodb.food: http://foodb.ca/foods/
   FOODON: http://purl.obolibrary.org/obo/FOODON_
 subject_prefixes: [foodb.food]

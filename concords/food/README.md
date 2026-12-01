@@ -4,7 +4,7 @@ Mapping sets that let Babel build food cliques. Each subdirectory is one pairwis
 
 | Curation | Subject → object | Status |
 | --- | --- | --- |
-| [`foodon-umls/`](foodon-umls/) | FoodOn class → UMLS concept of semantic type T168 (Food) | 1,124 predictions |
+| [`foodon-umls/`](foodon-umls/) | FoodOn class → UMLS concept of semantic type T168 (Food) | curating |
 | [`foodb-foodon/`](foodb-foodon/) | FooDB food → FoodOn class | 1,622 predictions (924 of 992 FooDB foods) |
 
 Background: FoodOn has no cross-references to anything Babel ingests, and FooDB foods only reach FoodOn through an
@@ -43,9 +43,8 @@ uv run artisanal-release concords/food/foodon-umls                              
 
 Commit curation in batches on a branch and open a pull request; CI runs the checks on every curation.
 
-UMLS names from restricted sources are never committed, so some foodon-umls rows show no object label in the
-curation app (279 of the current predictions). `generate.py` writes `local/foodon-umls-review.tsv` (gitignored) with
-every row's full UMLS name; keep it open beside the app.
+Only the app's thumbs-up (`skos:exactMatch`) reaches Babel. Its close, broad and narrow buttons record useful
+information but are left out of the release, since Babel merges only equivalences.
 
 Predictions are ranked by `confidence`, which is a ranking score, not a probability: FoodOn food-product classes,
 unambiguous matches and agreement between tools rank highest (`artisanal_concords.food`). Each row's `comment` says

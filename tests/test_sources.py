@@ -79,31 +79,28 @@ def rrf(*fields):
     return "|".join(fields) + "|\n"
 
 
-def conso(cui, ts, ispref, sab, string, srl, suppress="N"):
+def conso(cui, ts, ispref, sab, string, suppress="N"):
     # Synthetic MRCONSO row: CUI|LAT|TS|LUI|STT|SUI|ISPREF|AUI|SAUI|SCUI|SDUI|SAB|TTY|CODE|STR|SRL|SUPPRESS|CVF
-    return rrf(cui, "ENG", ts, "L1", "PF", "S1", ispref, "A1", "", "", "", sab, "PT", "X", string, srl, suppress, "")
+    return rrf(cui, "ENG", ts, "L1", "PF", "S1", ispref, "A1", "", "", "", sab, "PT", "X", string, "0", suppress, "")
 
 
-def test_load_umls_labels_respect_restriction(tmp_path):
+def test_load_umls_uses_preferred_name(tmp_path):
     (tmp_path / "MRSTY.RRF").write_text(
         rrf("C1", "T168", "A1.3", "Food", "AT1", "")
         + rrf("C2", "T168", "A1.3", "Food", "AT2", "")
         + rrf("C3", "T109", "A1.4", "Organic Chemical", "AT3", "")
     )
     (tmp_path / "MRCONSO.RRF").write_text(
-        conso("C1", "P", "Y", "SNOMEDCT_US", "Apricot (substance)", "9")
-        + conso("C1", "S", "N", "MSH", "Apricots", "0")
-        + conso("C2", "P", "Y", "MTH", "Okra stew (substance)", "0")
-        + conso("C2", "S", "N", "SNOMEDCT_US", "Okra stew", "9")
-        + conso("C2", "S", "N", "MSH", "Suppressed", "0", suppress="O")
-        + conso("C3", "P", "Y", "MSH", "Sucrose", "0")
+        conso("C1", "S", "N", "MSH", "Apricots")
+        + conso("C1", "P", "Y", "SNOMEDCT_US", "Apricot (substance)")
+        + conso("C2", "S", "N", "SNOMEDCT_US", "Okra stew")
+        + conso("C2", "S", "N", "MSH", "Suppressed", suppress="O")
+        + conso("C3", "P", "Y", "MSH", "Sucrose")
     )
     umls = load_umls(tmp_path, ("T168",))
     assert umls.cuis == {"UMLS:C1", "UMLS:C2"}
-    assert umls.open_labels == {"UMLS:C1": "Apricots"}
-    assert umls.all_labels["UMLS:C1"] == "Apricot (substance)"
-    assert umls.restricted_only == {"UMLS:C2"}  # its only level-0 string is MTH's, which is excluded
-    assert ("UMLS:C2", "Okra stew") in umls.names
+    assert umls.labels == {"UMLS:C1": "Apricot (substance)", "UMLS:C2": "Okra stew"}
+    assert ("UMLS:C1", "Apricots") in umls.names
     assert ("UMLS:C2", "Suppressed") not in umls.names
 
 

@@ -33,7 +33,7 @@ def test_predict_foodon_umls_ranks_food_products_first():
     umls = UmlsConcepts(
         cuis={"UMLS:C0003638"},
         names=[("UMLS:C0003638", "Apricot")],
-        open_labels={"UMLS:C0003638": "Apricots"},
+        labels={"UMLS:C0003638": "Apricots"},
     )
     rows = predict_foodon_umls(foodon_fixture(), umls)
     by_subject = {m.subject_id: m for m in rows}

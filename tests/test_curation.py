@@ -8,6 +8,7 @@ import yaml
 from artisanal_concords.checks import released
 from artisanal_concords.curation import (
     decided_pairs,
+    fill_labels,
     initialize,
     load_curation,
     merge_candidates,
@@ -31,7 +32,9 @@ def make_curation(tmp_path, name="a-b", **overrides):
         "title": "A to B",
         "mapping_set_id": f"https://example.org/{name}/release/{name}.sssom.tsv",
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "curie_map": {"A": "https://example.org/a/", "B": "https://example.org/b/"},
+        "curie_map": {"a": "https://example.org/a/", "b": "https://example.org/b/"},
+        "babel_prefixes": {"a": "A", "b": "B"},
+        "release_curie_map": {"A": "https://example.org/a/", "B": "https://example.org/b/"},
         "subject_prefixes": ["A"],
         "object_prefixes": ["B"],
         "publish": {"repo": "example/mappings", "path": f"mappings/{name}.sssom.tsv"},
@@ -76,14 +79,36 @@ def test_initialize_creates_empty_files(tmp_path):
 
 def test_write_predictions_skips_decided_pairs(tmp_path):
     d = make_curation(tmp_path)
-    write_sssom(d / "positive.sssom.tsv", {}, [row("A:1", "B:1")])
-    write_sssom(d / "negative.sssom.tsv", {}, [row("A:2", "B:2", predicate_modifier="Not")])
-    write_sssom(d / "unsure.sssom.tsv", {}, [row("A:3", "B:3")])
-    assert decided_pairs(d) == {("A:1", "B:1"), ("A:2", "B:2"), ("A:3", "B:3")}
+    write_sssom(d / "positive.sssom.tsv", {}, [row("a:1", "b:1")])
+    write_sssom(d / "negative.sssom.tsv", {}, [row("a:2", "b:2", predicate_modifier="Not")])
+    write_sssom(d / "unsure.sssom.tsv", {}, [row("a:3", "b:3")])
+    assert decided_pairs(d) == {("a:1", "b:1"), ("a:2", "b:2"), ("a:3", "b:3")}
 
+    # Candidates come in Babel's prefixes and are written in the working ones.
     candidates = [row(f"A:{i}", f"B:{i}", justification="semapv:LexicalMatching", author="") for i in range(1, 6)]
     assert write_predictions(d, candidates) == {"candidates": 5, "already_decided": 3, "written": 2}
-    assert [m.subject_id for m in read_sssom(d / "predictions.sssom.tsv")[1]] == ["A:4", "A:5"]
+    assert [m.subject_id for m in read_sssom(d / "predictions.sssom.tsv")[1]] == ["a:4", "a:5"]
+
+
+def test_write_predictions_rejects_unknown_prefix(tmp_path):
+    d = make_curation(tmp_path)
+    with pytest.raises(ValueError, match="prefix 'C' not in"):
+        write_predictions(d, [row("C:1", "B:1")])
+
+
+def test_fill_labels_only_fills_empty_labels(tmp_path):
+    d = make_curation(tmp_path)
+    write_sssom(
+        d / "positive.sssom.tsv",
+        {"mapping_date": "2026-11-30"},
+        [row("a:1", "b:1", subject_label="kept"), row("a:2", "b:2")],
+    )
+    filled = fill_labels(d, {"A:1": "new", "A:2": "two"}, {"B:1": "one", "B:9": "unused"})
+    assert filled == 2
+    metadata, rows = read_sssom(d / "positive.sssom.tsv")
+    assert [(m.subject_label, m.object_label) for m in rows] == [("kept", "one"), ("two", "")]
+    assert metadata["mapping_date"] == "2026-11-30"
+    assert rows[0].author_id == ORCID
 
 
 def test_merge_candidates_shows_tool_agreement():
@@ -117,34 +142,35 @@ def test_released_excludes_negations():
 def test_status_and_release(tmp_path):
     d = make_curation(tmp_path)
     write_sssom(
-        d / "positive.sssom.tsv", {}, [row("A:1", "B:1"), row("A:2", "B:2", justification="semapv:LexicalMatching")]
+        d / "positive.sssom.tsv", {}, [row("a:1", "b:1"), row("a:2", "b:2", justification="semapv:LexicalMatching")]
     )
-    write_sssom(d / "predictions.sssom.tsv", {}, [row("A:9", "B:9")])
+    write_sssom(d / "predictions.sssom.tsv", {}, [row("a:9", "b:9")])
     assert status(d) == {"predictions": 1, "positive": 2, "negative": 0, "unsure": 0, "releasable": 1}
 
     out = release(d, version="2026-12-01")
     assert out == d / "release" / "a-b.sssom.tsv"
     metadata, rows = read_sssom(out)
-    assert [m.subject_id for m in rows] == ["A:1"]
+    assert [(m.subject_id, m.object_id) for m in rows] == [("A:1", "B:1")]  # Babel's prefixes
+    assert metadata["curie_map"]["A"] == "https://example.org/a/"
     assert metadata["mapping_set_id"] == "https://example.org/a-b/release/a-b.sssom.tsv"
     assert metadata["mapping_set_version"] == "2026-12-01"
 
 
 def test_release_blocked_by_problems(tmp_path):
     d = make_curation(tmp_path)
-    write_sssom(d / "positive.sssom.tsv", {}, [row("A:1", "B:1"), row("A:1", "B:2"), row("C:1", "B:3", author="")])
+    write_sssom(d / "positive.sssom.tsv", {}, [row("a:1", "b:1"), row("a:1", "b:2"), row("b:7", "b:3", author="")])
     with pytest.raises(ValueError, match="release blocked") as err:
         release(d)
     message = str(err.value)
     assert "subject A:1 maps to 2 objects" in message
     assert "names no author_id" in message
-    assert "subject prefix 'C' is outside the set's scope" in message
+    assert "subject prefix 'B' is outside the set's scope" in message
     assert not (d / "release").exists()
 
 
 def test_publish_commits_on_a_branch(tmp_path):
     d = make_curation(tmp_path)
-    write_sssom(d / "positive.sssom.tsv", {}, [row("A:1", "B:1")])
+    write_sssom(d / "positive.sssom.tsv", {}, [row("a:1", "b:1")])
     release(d, version="2026-12-01")
     clone = tmp_path / "clone"
     clone.mkdir()
@@ -186,7 +212,7 @@ def test_cli_status_release_publish(tmp_path, capsys):
     from artisanal_concords.cli import publish_main, release_main, status_main
 
     d = make_curation(tmp_path)
-    write_sssom(d / "positive.sssom.tsv", {}, [row("A:1", "B:1")])
+    write_sssom(d / "positive.sssom.tsv", {}, [row("a:1", "b:1")])
     assert status_main([str(d)]) == 0
     assert "positive=1" in capsys.readouterr().out
     assert release_main([str(d), "--version", "v1"]) == 0
@@ -198,3 +224,10 @@ def test_cli_status_release_publish(tmp_path, capsys):
         subprocess.run(["git", "-C", str(clone), *args], check=True)
     assert publish_main([str(d), str(clone)]) == 0
     assert "artisanal-concords/a-b-v1" in capsys.readouterr().out
+
+
+def test_fill_labels_keeps_row_order(tmp_path):
+    d = make_curation(tmp_path)
+    write_sssom(d / "positive.sssom.tsv", {}, [row("a:2", "b:2"), row("a:1", "b:1")], sort=False)
+    fill_labels(d, {}, {"B:1": "one"})
+    assert [m.subject_id for m in read_sssom(d / "positive.sssom.tsv")[1]] == ["a:2", "a:1"]

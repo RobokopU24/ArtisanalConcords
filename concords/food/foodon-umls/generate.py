@@ -2,19 +2,17 @@
 
     uv run python concords/food/foodon-umls/generate.py --umls-meta /path/to/2026AA/META
 
-UMLS is licensed, so it is read from a local Metathesaurus. Committed rows carry CUIs, and a UMLS label only when a
-source with restriction level 0 supplies one. CUIs without such a label are listed as a warning, and a local review
-file with every row's full UMLS name is written to ``local/`` (gitignored).
+UMLS is licensed, so it is read from a local Metathesaurus. Rows carry each concept's UMLS preferred name. Empty labels
+in the decision files (rows curated before names were committed) are filled in too.
 """
 
 import argparse
-import csv
 import logging
 from pathlib import Path
 
 import yaml
 
-from artisanal_concords.curation import write_predictions
+from artisanal_concords.curation import fill_labels, write_predictions
 from artisanal_concords.food import predict_foodon_umls
 from artisanal_concords.sources import fetch_cached
 from artisanal_concords.sources.foodon import load_foodon
@@ -45,31 +43,7 @@ def main() -> None:
     counts = write_predictions(HERE, rows)
     logger.info("predictions: %s", counts)
 
-    unlabelled = sorted({m.object_id for m in rows} & umls.restricted_only)
-    if unlabelled:
-        logger.warning(
-            "%d predicted UMLS concepts have no unrestricted (level-0) name, so their rows carry no object_label: %s",
-            len(unlabelled),
-            " ".join(unlabelled),
-        )
-
-    local = HERE.parents[2] / "local" / "foodon-umls-review.tsv"
-    local.parent.mkdir(exist_ok=True)
-    with open(local, "w", newline="") as out:
-        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
-        writer.writerow(["subject_id", "subject_label", "object_id", "umls_name_any_source", "confidence", "comment"])
-        for m in sorted(rows, key=lambda m: (-(m.confidence or 0), m.subject_id, m.object_id)):
-            writer.writerow(
-                [
-                    m.subject_id,
-                    m.subject_label,
-                    m.object_id,
-                    umls.all_labels.get(m.object_id, ""),
-                    m.confidence,
-                    m.comment,
-                ]
-            )
-    logger.info("local review file (not committed): %s", local)
+    logger.info("labels filled in decision files: %d", fill_labels(HERE, foodon.labels, umls.labels))
 
 
 if __name__ == "__main__":

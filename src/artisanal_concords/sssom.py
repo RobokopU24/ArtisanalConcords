@@ -120,12 +120,13 @@ def read_sssom(path: str | Path) -> tuple[dict, list[Mapping]]:
     return metadata, mappings
 
 
-def write_sssom(path: str | Path, metadata: dict, mappings: list[Mapping]) -> None:
+def write_sssom(path: str | Path, metadata: dict, mappings: list[Mapping], sort: bool = True) -> None:
     """Write ``mappings`` as SSSOM/TSV with ``metadata`` as its header.
 
     Rows are sorted by (subject, object, predicate) so a re-run produces the same file and a diff shows only real
-    changes. Only columns that some row fills are written, plus the required ones. The curie_map is extended with
-    SSSOM's own prefixes (``BUILTIN_PREFIXES``) where the set does not already define them.
+    changes; ``sort=False`` keeps the given order (for files another tool keeps in its own order). Only columns that
+    some row fills are written, plus the required ones. The curie_map is extended with SSSOM's own prefixes
+    (``BUILTIN_PREFIXES``) where the set does not already define them.
     """
     metadata = dict(metadata)
     metadata["curie_map"] = {**BUILTIN_PREFIXES, **(metadata.get("curie_map") or {})}
@@ -143,7 +144,8 @@ def write_sssom(path: str | Path, metadata: dict, mappings: list[Mapping]) -> No
         out.write(f"#{line}\n")
     writer = csv.writer(out, delimiter="\t", lineterminator="\n")
     writer.writerow(columns)
-    for m in sorted(mappings, key=lambda m: (m.subject_id, m.object_id, m.predicate_id)):
+    ordered = sorted(mappings, key=lambda m: (m.subject_id, m.object_id, m.predicate_id)) if sort else mappings
+    for m in ordered:
         extras = dict(m.extra)
         row = []
         for c in columns:

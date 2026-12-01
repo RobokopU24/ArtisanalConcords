@@ -13,8 +13,14 @@ Layout (``concords/<domain>/<subject>-<object>/``)::
 
 Generated and decided rows live in different files so a generator can be re-run whenever a source updates without
 touching a decision: ``write_predictions()`` drops every pair already in positive, negative or unsure.
+
+Two prefix spaces: SSSOM Curator rewrites every CURIE it saves to Bioregistry's preferred prefix (``foodon:``,
+``umls:``), so the working files use those (``curie_map``), while Babel uses its own (``FOODON:``, ``UMLS:``). Sources
+and prediction code work in Babel's prefixes; ``write_predictions()`` converts to working prefixes and ``release()``
+converts back, both through ``babel_prefixes``. Scope (``subject_prefixes``/``object_prefixes``) is in Babel's prefixes.
 """
 
+import dataclasses
 import datetime
 import shutil
 import subprocess
@@ -33,7 +39,17 @@ DECISION_FILES = ("positive.sssom.tsv", "negative.sssom.tsv", "unsure.sssom.tsv"
 
 # Keys every curation.yaml must set. Scope prefixes are required, not optional, because they are how a set promises
 # Babel it won't reach into vocabularies another pipeline owns.
-REQUIRED_CONFIG = ("name", "title", "mapping_set_id", "license", "curie_map", "subject_prefixes", "object_prefixes")
+REQUIRED_CONFIG = (
+    "name",
+    "title",
+    "mapping_set_id",
+    "license",
+    "curie_map",
+    "babel_prefixes",
+    "release_curie_map",
+    "subject_prefixes",
+    "object_prefixes",
+)
 
 
 def load_curation(directory: str | Path) -> dict:
@@ -81,8 +97,58 @@ def read_decisions(directory: str | Path) -> dict[str, list[Mapping]]:
 
 
 def decided_pairs(directory: str | Path) -> set[tuple[str, str]]:
-    """Every (subject, object) pair that already has a decision, accepted, rejected or unsure."""
+    """Every (subject, object) pair that already has a decision, accepted, rejected or unsure (working prefixes)."""
     return {(m.subject_id, m.object_id) for rows in read_decisions(directory).values() for m in rows}
+
+
+def convert_prefixes(m: Mapping, prefix_map: dict[str, str]) -> Mapping:
+    """Return ``m`` with its subject and object prefixes renamed through ``prefix_map``.
+
+    Raises ValueError for a prefix the map doesn't name, rather than passing an unconverted CURIE through.
+    """
+
+    def convert(curie: str) -> str:
+        prefix, _, local = curie.partition(":")
+        if prefix not in prefix_map:
+            raise ValueError(f"{curie}: prefix {prefix!r} not in {sorted(prefix_map)}")
+        return f"{prefix_map[prefix]}:{local}"
+
+    return dataclasses.replace(m, subject_id=convert(m.subject_id), object_id=convert(m.object_id))
+
+
+def _to_working(config: dict) -> dict[str, str]:
+    return {babel: working for working, babel in config["babel_prefixes"].items()}
+
+
+def fill_labels(directory: str | Path, subject_labels: dict[str, str], object_labels: dict[str, str]) -> int:
+    """Fill empty subject/object labels in the decision files from the given labels (keyed by Babel CURIE).
+
+    Only empty labels are filled; nothing else in a decision row changes, and rows keep their order. Returns how many
+    labels were filled.
+    """
+    directory = Path(directory)
+    config = load_curation(directory)
+    to_babel = config["babel_prefixes"]
+    filled = 0
+    for filename in DECISION_FILES:
+        path = directory / filename
+        if not path.exists():
+            continue
+        metadata, rows = read_sssom(path)
+        updated = []
+        for m in rows:
+            babel = convert_prefixes(m, to_babel)
+            changes = {}
+            if not m.subject_label and subject_labels.get(babel.subject_id):
+                changes["subject_label"] = subject_labels[babel.subject_id]
+            if not m.object_label and object_labels.get(babel.object_id):
+                changes["object_label"] = object_labels[babel.object_id]
+            filled += len(changes)
+            updated.append(dataclasses.replace(m, **changes))
+        if updated != rows:
+            # Keep the row order: SSSOM Curator keeps decision files in its own canonical order and tests for it.
+            write_sssom(path, metadata, updated, sort=False)
+    return filled
 
 
 def merge_candidates(*candidate_lists: Iterable[Mapping]) -> list[Mapping]:
@@ -120,14 +186,15 @@ def merge_candidates(*candidate_lists: Iterable[Mapping]) -> list[Mapping]:
 
 
 def write_predictions(directory: str | Path, candidates: Iterable[Mapping]) -> dict[str, int]:
-    """Write ``predictions.sssom.tsv``, leaving out every pair that already has a decision.
+    """Write ``predictions.sssom.tsv`` from candidates in Babel's prefixes, leaving out pairs already decided.
 
     Returns counts: ``candidates`` offered, ``already_decided`` dropped, ``written``.
     """
     directory = Path(directory)
     config = load_curation(directory)
     decided = decided_pairs(directory)
-    candidates = list(candidates)
+    to_working = _to_working(config)
+    candidates = [convert_prefixes(m, to_working) for m in candidates]
     keep = [m for m in candidates if (m.subject_id, m.object_id) not in decided]
     write_sssom(directory / PREDICTIONS, _file_metadata(config, "predictions"), keep)
     return {"candidates": len(candidates), "already_decided": len(candidates) - len(keep), "written": len(keep)}
@@ -147,18 +214,21 @@ def status(directory: str | Path) -> dict[str, int]:
 def release(directory: str | Path, version: str | None = None) -> Path:
     """Build ``release/<name>.sssom.tsv`` from the accepted rows, after every check passes.
 
-    Only ``checks.released()`` rows are written. The checks run on those rows with the curation's declared scope;
+    Only ``checks.released()`` rows are written, with CURIEs converted to Babel's prefixes. The checks run on those
+    rows with the curation's declared scope;
     any problem raises ValueError listing all of them, and nothing is written. ``version`` defaults to today's date.
     """
     directory = Path(directory)
     config = load_curation(directory)
-    rows = released(read_decisions(directory)["positive.sssom.tsv"])
+    rows = [
+        convert_prefixes(m, config["babel_prefixes"]) for m in released(read_decisions(directory)["positive.sssom.tsv"])
+    ]
     metadata = {
         "mapping_set_id": config["mapping_set_id"],
         "mapping_set_title": config["title"],
         "mapping_set_version": version or datetime.date.today().isoformat(),
         "license": config["license"],
-        "curie_map": config["curie_map"],
+        "curie_map": config["release_curie_map"],
     }
     if config.get("description"):
         metadata["mapping_set_description"] = config["description"]

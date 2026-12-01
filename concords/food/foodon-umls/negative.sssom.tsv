@@ -1,8 +1,10 @@
 #curie_map:
-#  foodon: http://purl.obolibrary.org/obo/FOODON_
-#  orcid: https://orcid.org/
-#  semapv: https://w3id.org/semapv/vocab/
 #  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+#  owl: http://www.w3.org/2002/07/owl#
+#  rdfs: http://www.w3.org/2000/01/rdf-schema#
+#  orcid: https://orcid.org/
+#  foodon: http://purl.obolibrary.org/obo/FOODON_
 #  umls: https://uts.nlm.nih.gov/uts/umls/concept/
 #mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/negative.sssom.tsv
 #mapping_set_title: FoodOn to UMLS food concepts (negative)
@@ -19,5 +21,5 @@ foodon:00002667	allspice	skos:exactMatch	Not	umls:C1135915	Pimiento	semapv:Manua
 foodon:00002732	food seasoning process	skos:exactMatch	Not	umls:C0349383	seasoning	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	seasoning	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: other
 foodon:00002845	corn nut	skos:exactMatch	Not	umls:C0452505	cracker	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	cracker	subject matches 1 object(s); object matches 3 subject(s); FoodOn branch: food_product
 foodon:00002867	mexican rice (dish)	skos:exactMatch	Not	umls:C0452711	red rice	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	red rice	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:00002896	king weakfish	skos:exactMatch	Not	umls:C0349377		semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	rock salmon	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: organism
-foodon:00002900	scad	skos:exactMatch	Not	umls:C5781100		semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	scad	subject matches 1 object(s); object matches 4 subject(s); FoodOn branch: anatomy
+foodon:00002896	king weakfish	skos:exactMatch	Not	umls:C0349377	Rock salmon (dietary)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	rock salmon	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: organism
+foodon:00002900	scad	skos:exactMatch	Not	umls:C5781100	Trachurus japonicus (substance)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	scad	subject matches 1 object(s); object matches 4 subject(s); FoodOn branch: anatomy
