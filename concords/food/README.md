@@ -48,8 +48,10 @@ uv run artisanal-status concords/food/*/                                        
 uv run artisanal-release concords/food/foodon-umls                               # build the release file
 ```
 
-`artisanal-curate` runs SSSOM Curator's web app with its links going through a local resolver, so FoodOn terms
-open in OLS rather than Ontobee (whose XSLT pages browsers no longer render).
+`artisanal-curate` runs SSSOM Curator's web app, saving each decision as you make it (the app alone keeps them in
+memory until Save, and quitting loses them), with links going through a local resolver so FoodOn terms open in OLS
+rather than Ontobee (whose XSLT pages browsers no longer render). The app has no undo; fix a saved decision by
+editing the decision files.
 
 Commit curation in batches on a branch and open a pull request; CI runs the checks on every curation.
 

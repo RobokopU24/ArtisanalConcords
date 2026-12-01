@@ -4,8 +4,8 @@
 - ``artisanal-status DIR...``: row counts for each curation directory.
 - ``artisanal-release DIR [--version V]``: build a curation's release file from its accepted rows.
 - ``artisanal-publish DIR CLONE``: copy a release into a local clone of its publish target and commit on a branch.
-- ``artisanal-curate DIR --orcid ORCID``: run SSSOM Curator's web app on a curation, with links going through the
-  local resolver (``resolver.py``) so each prefix opens a readable page.
+- ``artisanal-curate DIR --orcid ORCID``: run SSSOM Curator's web app on a curation, saving every decision as it's
+  made, with links going through the local resolver (``resolver.py``) so each prefix opens a readable page.
 """
 
 import argparse
@@ -83,7 +83,9 @@ def curate_main(argv: list[str] | None = None) -> int:
     server = start_resolver(args.resolver_port)
     host, port = server.server_address[:2]
     command = [sys.executable, "-m", "sssom_curator", "-p", args.directory, "web", "--orcid", args.orcid]
-    command += ["--resolver-base", f"http://{host}:{port}", *app_args]
+    # Save every decision as it's made: the app otherwise holds decisions in memory until Save, and quitting without
+    # saving silently loses them (36 were lost that way and had to be replayed from its request log).
+    command += ["--resolver-base", f"http://{host}:{port}", "--eager-persist", *app_args]
     try:
         return subprocess.run(command).returncode
     except KeyboardInterrupt:
