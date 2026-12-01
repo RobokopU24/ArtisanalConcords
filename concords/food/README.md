@@ -5,7 +5,7 @@ decisions:
 
 | Curation | Subject → object | Status |
 | --- | --- | --- |
-| [`foodon-umls/`](foodon-umls/README.md) | FoodOn class → UMLS concept of semantic type T168 (Food) | curating |
+| [`foodon-umls/`](foodon-umls/README.md) | FoodOn class → UMLS concept of semantic type T168 (Food) | first pass done |
 | [`foodb-foodon/`](foodb-foodon/README.md) | FooDB food → FoodOn class | not curated yet |
 
 Background: FoodOn has no cross-references to anything Babel ingests, and FooDB foods only reach FoodOn through an
