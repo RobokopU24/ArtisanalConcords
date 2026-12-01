@@ -1,8 +1,11 @@
 """Load FooDB foods from FooDB's CSV download (``Food.csv``), and the FoodMapr FooDB->FoodOn mappings.
 
 FooDB's download server refuses scripted requests, so ``Food.csv`` is downloaded by hand from https://foodb.ca/downloads
-(the CSV archive) and its path passed to the generator. FooDB foods are identified in Babel as ``foodb.food:FOODnnnnn``
-(the public_id column), the prefix the Biolink Model registers for ``biolink:Food``.
+(the CSV archive) and its path passed to the generator. Despite its name, foodb_2020_04_07_csv.tar.gz is an
+uncompressed tar; it unpacks to ~30 CSVs, of which only Food.csv is used.
+
+FooDB foods are identified in Babel as ``foodb.food:FOODnnnnn`` (the public_id column), the prefix the Biolink Model
+registers for ``biolink:Food``.
 
 FoodMapr is the Protégé group's FooDB->FoodOn mapper; its output was given to Babel by the SPOKE project and committed
 as ``input_data/foodb-output.json`` (NCATSTranslator/Babel#533). It is automated and has known errors, so it is one

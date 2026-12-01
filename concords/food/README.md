@@ -4,8 +4,8 @@ Mapping sets that let Babel build food cliques. Each subdirectory is one pairwis
 
 | Curation | Subject → object | Status |
 | --- | --- | --- |
-| [`foodon-umls/`](foodon-umls/) | FoodOn class → UMLS concept of semantic type T168 (Food) | predictions generated |
-| [`foodb-foodon/`](foodb-foodon/) | FooDB food → FoodOn class | needs FooDB's `Food.csv` (downloaded by hand) |
+| [`foodon-umls/`](foodon-umls/) | FoodOn class → UMLS concept of semantic type T168 (Food) | 1,124 predictions |
+| [`foodb-foodon/`](foodb-foodon/) | FooDB food → FoodOn class | 1,622 predictions (924 of 992 FooDB foods) |
 
 Background: FoodOn has no cross-references to anything Babel ingests, and FooDB foods only reach FoodOn through an
 automated, error-prone mapping ([NCATSTranslator/Babel#524](https://github.com/NCATSTranslator/Babel/issues/524),

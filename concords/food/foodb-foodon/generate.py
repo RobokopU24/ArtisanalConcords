@@ -3,7 +3,9 @@
     uv run python concords/food/foodb-foodon/generate.py --food-csv /path/to/foodb_2020_04_07_csv/Food.csv
 
 FooDB's server refuses scripted downloads, so Food.csv comes from the CSV archive downloaded by hand from
-https://foodb.ca/downloads. FoodOn and the FoodMapr mappings are downloaded at their pinned versions.
+https://foodb.ca/downloads. Despite its name, foodb_2020_04_07_csv.tar.gz is an uncompressed tar (``tar xf``); it
+unpacks to ~30 CSVs, of which only Food.csv is used. FoodOn and the FoodMapr mappings are downloaded at their pinned
+versions.
 """
 
 import argparse
