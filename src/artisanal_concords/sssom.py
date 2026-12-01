@@ -96,6 +96,9 @@ def read_sssom(path: str | Path) -> tuple[dict, list[Mapping]]:
     if not isinstance(metadata, dict):
         raise ValueError(f"{path}: SSSOM metadata block is not a YAML mapping")
 
+    if not "".join(table_lines).strip():
+        # A metadata block with no table is an empty mapping set; SSSOM Curator's lint writes one for an empty file.
+        return metadata, []
     reader = csv.DictReader(io.StringIO("".join(table_lines)), delimiter="\t")
     columns = reader.fieldnames or []
     missing = [c for c in REQUIRED_COLUMNS if c not in columns]

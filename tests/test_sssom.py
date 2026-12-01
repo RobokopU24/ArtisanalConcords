@@ -115,3 +115,10 @@ def test_sssom_py_reads_our_output(tmp_path):
     df = msdf.df
     assert set(df["object_id"]) == {"FOODON:00003476", "FOODON:03411529"}
     assert set(df["mapping_justification"]) == {"semapv:ManualMappingCuration", "semapv:LexicalMatching"}
+
+
+def test_metadata_only_file_is_empty_set(tmp_path):
+    # SSSOM Curator's lint writes an empty decision file as metadata with no header row.
+    path = tmp_path / "unsure.sssom.tsv"
+    path.write_text("#mapping_set_id: x\r\n#license: y\r\n")
+    assert read_sssom(path) == ({"mapping_set_id": "x", "license": "y"}, [])
