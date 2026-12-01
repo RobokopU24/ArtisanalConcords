@@ -15,7 +15,11 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
-      # Every committed mapping set must pass the checks.
+      # Curation progress, shown on every PR.
+      - run: uv run artisanal-status concords/*/*/
+      # Each curation's working files must load in SSSOM Curator.
+      - run: for d in concords/*/*/; do uv run sssom_curator -p "$d" test; done
+      # Every release file must pass the checks.
       - run: |
-          files=$(find concords -name '*.sssom.tsv')
+          files=$(find concords -path '*/release/*.sssom.tsv')
           if [ -n "$files" ]; then uv run artisanal-check $files; fi

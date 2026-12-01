@@ -16,6 +16,7 @@ from collections.abc import Mapping as MappingType
 from artisanal_concords.sssom import Mapping
 
 LEXICAL_MATCHING = "semapv:LexicalMatching"
+LEXICAL_TOOL = "artisanal-lexical"
 
 _WHITESPACE_RE = re.compile(r"\s+")
 
@@ -30,6 +31,7 @@ def lexical_candidates(
     object_names: Iterable[tuple[str, str]],
     subject_labels: MappingType[str, str] | None = None,
     object_labels: MappingType[str, str] | None = None,
+    mapping_tool: str = LEXICAL_TOOL,
 ) -> list[Mapping]:
     """Return one candidate per (subject, object) pair that share a normalized name.
 
@@ -67,6 +69,7 @@ def lexical_candidates(
             subject_label=subject_labels.get(subj, ""),
             object_label=object_labels.get(obj, ""),
             match_string=key,
+            mapping_tool=mapping_tool,
             comment=f"subject matches {n_objects[subj]} object(s); object matches {n_subjects[obj]} subject(s)",
         )
         for (subj, obj), key in sorted(pairs.items())

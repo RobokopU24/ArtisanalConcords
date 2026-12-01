@@ -5,13 +5,23 @@ description = "Hand-curated SSSOM concords for Babel, and the shared code to bui
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-dependencies = ["pyyaml>=6"]
+dependencies = ["pyyaml>=6", "pyoxigraph>=0.4"]
 
 [project.scripts]
 artisanal-check = "artisanal_concords.cli:main"
+artisanal-status = "artisanal_concords.cli:status_main"
+artisanal-release = "artisanal_concords.cli:release_main"
+artisanal-publish = "artisanal_concords.cli:publish_main"
+artisanal-curate = "artisanal_concords.cli:curate_main"
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "sssom>=0.4"]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "sssom>=0.4",
+    "sssom-curator[web]>=0.6.2",
+]
 
 [build-system]
 requires = ["hatchling"]

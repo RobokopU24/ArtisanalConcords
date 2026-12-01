@@ -4,9 +4,9 @@ from artisanal_concords.checks import (
     check_duplicates,
     check_mapping_set,
     check_metadata,
-    check_one_to_one,
     check_reviewers,
     check_scope,
+    multi_partner_groups,
     released,
 )
 from artisanal_concords.curies import curie_format_problem
@@ -68,18 +68,23 @@ def test_check_duplicates():
     ]
 
 
-def test_check_one_to_one_flags_both_directions():
+def test_multi_partner_groups_reports_both_directions():
     rows = [row("A:1", "B:1"), row("A:1", "B:2"), row("A:2", "B:3"), row("A:3", "B:3")]
-    assert check_one_to_one(rows) == [
-        "object B:3 maps to 2 subjects: A:2, A:3",
-        "subject A:1 maps to 2 objects: B:1, B:2",
+    assert multi_partner_groups(rows) == [
+        ("object", "B:3", ["A:2", "A:3"]),
+        ("subject", "A:1", ["B:1", "B:2"]),
     ]
 
 
-def test_check_one_to_one_ignores_candidates():
-    # Ambiguous lexical candidates are expected; only released rows must be 1:1.
+def test_multi_partner_groups_ignores_candidates():
+    # Ambiguous lexical candidates are expected; only released rows are grouped.
     rows = [row("A:1", "B:1"), row("A:1", "B:2", justification=LEXICAL)]
-    assert check_one_to_one(rows) == []
+    assert multi_partner_groups(rows) == []
+
+
+def test_multi_partner_groups_do_not_block():
+    metadata = {"mapping_set_id": "x", "license": "y", "curie_map": {"A": "a", "B": "b"}}
+    assert check_mapping_set(metadata, [row("A:1", "B:1"), row("A:1", "B:2")]) == []
 
 
 def test_check_reviewers():
@@ -99,5 +104,4 @@ def test_check_mapping_set_collects_everything():
     metadata = {"mapping_set_id": "x", "license": "y", "curie_map": {"A": "a"}}
     problems = check_mapping_set(metadata, [row("A:1", "B:1"), row("A:1", "B:2")], object_prefixes=["C"])
     assert "curie_map: prefix 'B' is used but not declared" in problems
-    assert "subject A:1 maps to 2 objects: B:1, B:2" in problems
     assert "object prefix 'B' is outside the set's scope (2 rows)" in problems

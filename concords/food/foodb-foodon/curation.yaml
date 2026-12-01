@@ -1,0 +1,37 @@
+# Settings for this curation (read by artisanal_concords.curation). See concords/food/README.md for the guideline.
+name: foodb-foodon
+title: FooDB foods to FoodOn
+description: >-
+  Hand-curated exact matches from FooDB foods to FoodOn food classes, for Babel.
+mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodb-foodon/release/foodb-foodon.sssom.tsv
+# CC BY 4.0, matching FoodOn's license, since rows carry FoodOn labels. FooDB names are also carried; FooDB is free
+# for non-commercial use with attribution.
+license: https://creativecommons.org/licenses/by/4.0/
+# Working files use the prefixes SSSOM Curator writes (Bioregistry's); release converts them to Babel's.
+curie_map:
+  foodb.food: https://foodb.ca/foods/
+  foodon: http://purl.obolibrary.org/obo/FOODON_
+babel_prefixes:
+  foodb.food: foodb.food
+  foodon: FOODON
+# Babel's prefixes and their Biolink expansions, for the release file.
+release_curie_map:
+  foodb.food: http://foodb.ca/foods/
+  FOODON: http://purl.obolibrary.org/obo/FOODON_
+subject_prefixes: [foodb.food]
+object_prefixes: [FOODON]
+sources:
+  foodon:
+    version: "2026-09-20"
+    # FoodOn tags no GitHub release for 2026-09-20; this is the commit that published it (versionIRI .../2026-09-20/).
+    url: https://raw.githubusercontent.com/FoodOntology/foodon/cd73540243a84bcd511a500d9a497d12d7dc02f6/foodon.owl
+  foodb:
+    # FooDB's server refuses scripted downloads: fetch the CSV archive by hand from https://foodb.ca/downloads and
+    # pass its Food.csv to generate.py.
+    version: "2020-04-07"
+  foodmapr:
+    # Pinned in artisanal_concords.sources.foodb.FOODMAPR_URL (Babel commit 6ee05dc4).
+    version: babel-6ee05dc4
+publish:
+  repo: mapping-commons/food-mappings
+  path: mappings/foodb-foodon.sssom.tsv

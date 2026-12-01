@@ -24,6 +24,11 @@ REQUIRED_COLUMNS = ("subject_id", "predicate_id", "object_id", "mapping_justific
 # curie_map so every prefix in the table can be expanded.
 REQUIRED_METADATA = ("mapping_set_id", "license", "curie_map")
 
+# Row slots that SSSOM lets a file state once in its metadata instead of on every row ("propagatable" slots), which
+# a reader must copy back onto rows that leave them empty. SSSOM Curator's lint moves a column that is the same on
+# every row into the metadata this way (mapping_tool on predictions). Only the ones Mapping has a field for are listed.
+PROPAGATED_SLOTS = ("mapping_tool",)
+
 # Prefixes SSSOM itself uses in predicate and justification columns. Added to every written curie_map so a set's
 # author does not have to declare them.
 BUILTIN_PREFIXES = {
@@ -49,6 +54,8 @@ class Mapping:
     reviewer_id: str = ""
     confidence: float | None = None
     match_string: str = ""
+    mapping_tool: str = ""
+    predicate_modifier: str = ""
     comment: str = ""
     extra: tuple[tuple[str, str], ...] = field(default=())
 
@@ -59,6 +66,7 @@ _COLUMN_ORDER = (
     "subject_id",
     "subject_label",
     "predicate_id",
+    "predicate_modifier",
     "object_id",
     "object_label",
     "mapping_justification",
@@ -66,6 +74,7 @@ _COLUMN_ORDER = (
     "reviewer_id",
     "confidence",
     "match_string",
+    "mapping_tool",
     "comment",
 )
 assert set(_COLUMN_ORDER) == set(_FIELD_COLUMNS)
@@ -92,6 +101,9 @@ def read_sssom(path: str | Path) -> tuple[dict, list[Mapping]]:
     if not isinstance(metadata, dict):
         raise ValueError(f"{path}: SSSOM metadata block is not a YAML mapping")
 
+    if not "".join(table_lines).strip():
+        # A metadata block with no table is an empty mapping set; SSSOM Curator's lint writes one for an empty file.
+        return metadata, []
     reader = csv.DictReader(io.StringIO("".join(table_lines)), delimiter="\t")
     columns = reader.fieldnames or []
     missing = [c for c in REQUIRED_COLUMNS if c not in columns]
@@ -105,6 +117,9 @@ def read_sssom(path: str | Path) -> tuple[dict, list[Mapping]]:
         if empty:
             raise ValueError(f"{path}:{line_no}: empty required cell(s) {', '.join(empty)}")
         known = {c: row.get(c) or "" for c in _FIELD_COLUMNS if c in row}
+        for slot in PROPAGATED_SLOTS:
+            if not known.get(slot) and metadata.get(slot):
+                known[slot] = str(metadata[slot])
         confidence = known.pop("confidence", "")
         mappings.append(
             Mapping(
@@ -116,12 +131,13 @@ def read_sssom(path: str | Path) -> tuple[dict, list[Mapping]]:
     return metadata, mappings
 
 
-def write_sssom(path: str | Path, metadata: dict, mappings: list[Mapping]) -> None:
+def write_sssom(path: str | Path, metadata: dict, mappings: list[Mapping], sort: bool = True) -> None:
     """Write ``mappings`` as SSSOM/TSV with ``metadata`` as its header.
 
     Rows are sorted by (subject, object, predicate) so a re-run produces the same file and a diff shows only real
-    changes. Only columns that some row fills are written, plus the required ones. The curie_map is extended with
-    SSSOM's own prefixes (``BUILTIN_PREFIXES``) where the set does not already define them.
+    changes; ``sort=False`` keeps the given order (for files another tool keeps in its own order). Only columns that
+    some row fills are written, plus the required ones. The curie_map is extended with SSSOM's own prefixes
+    (``BUILTIN_PREFIXES``) where the set does not already define them.
     """
     metadata = dict(metadata)
     metadata["curie_map"] = {**BUILTIN_PREFIXES, **(metadata.get("curie_map") or {})}
@@ -139,7 +155,8 @@ def write_sssom(path: str | Path, metadata: dict, mappings: list[Mapping]) -> No
         out.write(f"#{line}\n")
     writer = csv.writer(out, delimiter="\t", lineterminator="\n")
     writer.writerow(columns)
-    for m in sorted(mappings, key=lambda m: (m.subject_id, m.object_id, m.predicate_id)):
+    ordered = sorted(mappings, key=lambda m: (m.subject_id, m.object_id, m.predicate_id)) if sort else mappings
+    for m in ordered:
         extras = dict(m.extra)
         row = []
         for c in columns:
