@@ -1,10 +1,8 @@
 #curie_map:
-#  skos: http://www.w3.org/2004/02/skos/core#
-#  semapv: https://w3id.org/semapv/vocab/
-#  owl: http://www.w3.org/2002/07/owl#
-#  rdfs: http://www.w3.org/2000/01/rdf-schema#
-#  orcid: https://orcid.org/
 #  foodon: http://purl.obolibrary.org/obo/FOODON_
+#  orcid: https://orcid.org/
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
 #  umls: https://uts.nlm.nih.gov/uts/umls/concept/
 #mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/negative.sssom.tsv
 #mapping_set_title: FoodOn to UMLS food concepts (negative)
@@ -23,3 +21,22 @@ foodon:00002845	corn nut	skos:exactMatch	Not	umls:C0452505	cracker	semapv:Manual
 foodon:00002867	mexican rice (dish)	skos:exactMatch	Not	umls:C0452711	red rice	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	red rice	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
 foodon:00002896	king weakfish	skos:exactMatch	Not	umls:C0349377	Rock salmon (dietary)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	rock salmon	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: organism
 foodon:00002900	scad	skos:exactMatch	Not	umls:C5781100	Trachurus japonicus (substance)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	scad	subject matches 1 object(s); object matches 4 subject(s); FoodOn branch: anatomy
+foodon:00003067	arrowroot starch	skos:exactMatch	Not	umls:C0452676	Arrowroot	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	arrowroot starch	subject matches 1 object(s); object matches 3 subject(s); FoodOn branch: food_product
+foodon:00003164	scarlet runner bean food product	skos:exactMatch	Not	umls:C0453214	butter beans	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	butter bean	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003417	grape	skos:exactMatch	Not	umls:C1365537	Grape Flavor	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	grape	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003433	raspberry	skos:exactMatch	Not	umls:C1171081	raspberry extract	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	raspberry	subject matches 3 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003433	raspberry	skos:exactMatch	Not	umls:C3887536	raspberry flavor	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	raspberry	subject matches 3 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003478	cherry	skos:exactMatch	Not	umls:C0770609	Cherry Flavor	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	cherry	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003487	blackberry	skos:exactMatch	Not	umls:C1337200	blackberry flavor	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	blackberry	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003490	black raspberry	skos:exactMatch	Not	umls:C1365566	black raspberry flavor	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	black raspberry	subject matches 1 object(s); object matches 3 subject(s); FoodOn branch: food_product
+foodon:00003520	pepper	skos:exactMatch	Not	umls:C1123063	Pepper - seasoning	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	pepper	subject matches 1 object(s); object matches 3 subject(s); FoodOn branch: food_product
+foodon:00003528	mushroom fruitbody	skos:exactMatch	Not	umls:C5891183	Mushroom Extract - dietary	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	mushroom	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003543	gooseberry	skos:exactMatch	Not	umls:C0453277	Black Currant	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	gooseberry	subject matches 2 object(s); object matches 4 subject(s); FoodOn branch: food_product
+foodon:00003555	mandarin orange	skos:exactMatch	Not	umls:C0440281	Tangerine (dietary)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	mandarin orange	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003600	avocado	skos:exactMatch	Not	umls:C3265002	avocado oil	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	avocado	subject matches 2 object(s); object matches 3 subject(s); FoodOn branch: food_product
+foodon:00003683	flaxseed	skos:exactMatch	Not	umls:C0023754	linseed oil	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	linseed	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003734	rye kernel	skos:exactMatch	Not	umls:C0684317	Rye alcoholic beverage	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	rye	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:00003889	food (blend)	skos:exactMatch	Not	umls:C0453850	Liquidized food	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	blended food	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_material
+foodon:00005312	jambolan	skos:exactMatch	Not	umls:C4086859	Smoked Plum	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	black plum	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: anatomy
+foodon:03000237	mint (whole or pieces)	skos:exactMatch	Not	umls:C1337213	FLAVOR,MINT	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	mint	subject matches 2 object(s); object matches 2 subject(s); FoodOn branch: food_product
+foodon:03000699	candied	skos:exactMatch	Not	umls:C0006855	Candy	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	candied	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: other
