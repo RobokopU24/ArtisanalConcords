@@ -8,18 +8,6 @@
 #license: https://creativecommons.org/licenses/by/4.0/
 #mapping_tool: artisanal-lexical
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	confidence	match_string	comment
-foodon:03301000	starch food product	skos:exactMatch	umls:C0311120	Food starch	semapv:LexicalMatching	0.8	food starch	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301004	macaroni pasta	skos:exactMatch	umls:C0452696	Macaroni	semapv:LexicalMatching	0.8	macaroni	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301005	spaghetti macaroni	skos:exactMatch	umls:C0452698	Spaghetti	semapv:LexicalMatching	0.8	spaghetti	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301007	chocolate candy	skos:exactMatch	umls:C0453435	Chocolate candy	semapv:LexicalMatching	0.8	chocolate candy	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301008	liqueur	skos:exactMatch	umls:C0452247	Liqueur	semapv:LexicalMatching	0.4	liqueur	subject matches 2 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301008	liqueur	skos:exactMatch	umls:C0683082	cordial	semapv:LexicalMatching	0.4	cordial	subject matches 2 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301036	coffee (liquid drink)	skos:exactMatch	umls:C0009237	Coffee	semapv:LexicalMatching	0.8	coffee	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301040	watermelon (raw)	skos:exactMatch	umls:C0973455	Watermelon (dietary)	semapv:LexicalMatching	0.267	watermelon	subject matches 1 object(s); object matches 3 subject(s); FoodOn branch: food_product
-foodon:03301047	root beer	skos:exactMatch	umls:C1445653	Root beer	semapv:LexicalMatching	0.8	root beer	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301051	candy	skos:exactMatch	umls:C0006855	Candy	semapv:LexicalMatching	0.28	candy	subject matches 1 object(s); object matches 2 subject(s); FoodOn branch: food_material
-foodon:03301055	white bread	skos:exactMatch	umls:C0452550	White bread	semapv:LexicalMatching	0.8	white bread	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
-foodon:03301061	corn syrup	skos:exactMatch	umls:C0790024	corn syrup	semapv:LexicalMatching	0.8	corn syrup	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
 foodon:03301072	cocoa	skos:exactMatch	umls:C0009209	Cocoa Powder	semapv:LexicalMatching	0.4	cocoa	subject matches 2 object(s); object matches 1 subject(s); FoodOn branch: food_product
 foodon:03301072	cocoa	skos:exactMatch	umls:C4521844	Cocoa (substance)	semapv:LexicalMatching	0.4	cocoa	subject matches 2 object(s); object matches 1 subject(s); FoodOn branch: food_product
 foodon:03301080	caviar	skos:exactMatch	umls:C2347573	caviar	semapv:LexicalMatching	0.8	caviar	subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product
