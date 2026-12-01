@@ -12,6 +12,7 @@ artisanal-check = "artisanal_concords.cli:main"
 artisanal-status = "artisanal_concords.cli:status_main"
 artisanal-release = "artisanal_concords.cli:release_main"
 artisanal-publish = "artisanal_concords.cli:publish_main"
+artisanal-curate = "artisanal_concords.cli:curate_main"
 
 [dependency-groups]
 dev = [

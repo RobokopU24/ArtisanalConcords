@@ -36,10 +36,13 @@ merges accepted rows into one clique.
 ```bash
 uv sync
 uv run python concords/food/foodon-umls/generate.py --umls-meta /path/to/META   # refresh predictions
-uv run sssom_curator -p concords/food/foodon-umls web --orcid <your ORCID>        # curate
+uv run artisanal-curate concords/food/foodon-umls --orcid <your ORCID>            # curate
 uv run artisanal-status concords/food/*/                                         # progress
 uv run artisanal-release concords/food/foodon-umls                               # build the release file
 ```
+
+`artisanal-curate` runs SSSOM Curator's web app with its links going through a local resolver, so FoodOn terms
+open in OLS rather than Ontobee (whose XSLT pages browsers no longer render).
 
 Commit curation in batches on a branch and open a pull request; CI runs the checks on every curation.
 

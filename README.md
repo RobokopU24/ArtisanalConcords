@@ -21,7 +21,7 @@ Each curation is one pairwise mapping set in its own directory, grouped by domai
 1. **Generate.** The curation's `generate.py` loads its sources at pinned versions and writes `predictions.sssom.tsv`.
    Prediction code differs per pair (shared pieces live in `src/`); every row records its `mapping_tool`, and
    predictions never include a pair that already has a decision, so re-running after a source update is safe.
-2. **Curate.** [SSSOM Curator](https://sssom-curator.readthedocs.io/)'s web app moves each prediction into
+2. **Curate.** `artisanal-curate` runs [SSSOM Curator](https://sssom-curator.readthedocs.io/)'s web app, which moves each prediction into
    `positive`, `negative` (with `predicate_modifier: Not`) or `unsure`, recording the curator's ORCID. Curation is
    committed in batches on a branch and merged by pull request.
 3. **Release.** `artisanal-release` writes `release/<name>.sssom.tsv` from the accepted rows, only if every check
@@ -43,7 +43,9 @@ curations follow.
 - `candidates.py`: exact name-match candidates with each row's ambiguity in its `comment`.
 - `sources/`: loaders shared across curations (FoodOn, UMLS, FooDB and FoodMapr).
 - `food.py`: prediction logic for the food curations.
-- Commands: `artisanal-check`, `artisanal-status`, `artisanal-release`, `artisanal-publish`.
+- `resolver.py`: a local link resolver choosing a Bioregistry provider per prefix (FoodOn → OLS), since the curation
+  app builds every link from one base URL.
+- Commands: `artisanal-curate`, `artisanal-check`, `artisanal-status`, `artisanal-release`, `artisanal-publish`.
 
 ## Development
 
