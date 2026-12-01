@@ -3,6 +3,10 @@
 Each ``predict_*`` function takes loaded sources and returns candidate rows; the curation's ``generate.py`` loads the
 sources and writes the result with ``curation.write_predictions()``.
 
+Only FoodOn classes under "food product" or "food material" are ever candidates (``FOOD_BRANCHES``). FoodOn's other
+classes that share a food's name are organisms ("watermelon plant", a subclass of NCBITaxon:3654, with exact synonym
+"watermelon"), plant or animal parts, processes and the like, which FoodOn itself doesn't classify as food.
+
 ``confidence`` on a prediction is a ranking score for the curator, not a probability. It puts the rows the guideline
 (``concords/food/README.md``) most likely accepts first: FoodOn food-product classes, matched unambiguously, by
 several tools. Accepted rows get their own confidence from the curator.
@@ -19,9 +23,10 @@ from artisanal_concords.sources.foodon import FoodOn
 from artisanal_concords.sources.umls import UmlsConcepts
 from artisanal_concords.sssom import Mapping
 
-# How much a FoodOn class's branch counts toward rank. The guideline maps to food products; organisms and anatomy
-# stay as predictions so a curator can still see (and reject) them.
-BRANCH_WEIGHT = {"food_product": 1.0, "food_material": 0.7, "organism": 0.3, "anatomy": 0.3, "other": 0.3}
+# FoodOn branches whose classes may be candidates (see the module docstring).
+FOOD_BRANCHES = frozenset({"food_product", "food_material"})
+# How much a candidate's FoodOn branch counts toward rank: a food product is the more specific food classification.
+BRANCH_WEIGHT = {"food_product": 1.0, "food_material": 0.7}
 
 FOODMAPR_TOOL = "FoodMapr"
 TAXON_TOOL = "artisanal-taxon"
@@ -57,6 +62,11 @@ def one_sided_word(foodon_names: list[str], umls_label: str) -> str | None:
     return None
 
 
+def food_names(foodon: FoodOn) -> list[tuple[str, str]]:
+    """FoodOn's (curie, name) pairs restricted to classes in ``FOOD_BRANCHES``."""
+    return [(c, name) for c, name in foodon.names if foodon.branch[c] in FOOD_BRANCHES]
+
+
 def _rank(branch: str, n_partners: int, n_tools: int) -> float:
     """Ranking score in (0, 1]: branch weight, discounted for ambiguity, raised for agreement between tools."""
     ambiguity = 1.0 / n_partners
@@ -79,12 +89,13 @@ def predict_foodon_umls(foodon: FoodOn, umls: UmlsConcepts) -> tuple[list[Mappin
     label is the concept's UMLS preferred name. Rows where a flavor or extract word is on one side only
     (``one_sided_word()``) are dropped, with the word in their comment, so a generator can list them.
     """
+    names = food_names(foodon)
     names_by_class = defaultdict(list)
-    for c, name in foodon.names:
+    for c, name in names:
         names_by_class[c].append(name)
 
     kept, dropped = [], []
-    for m in lexical_candidates(foodon.names, umls.names, foodon.labels, umls.labels):
+    for m in lexical_candidates(names, umls.names, foodon.labels, umls.labels):
         word = one_sided_word(names_by_class[m.subject_id], m.object_label)
         if word:
             dropped.append(dataclasses.replace(m, comment=f"dropped: '{word}' on one side only"))
@@ -118,7 +129,8 @@ def predict_foodb_foodon(
     - exact normalized name match of the FooDB name and scientific name against FoodOn labels and exact synonyms;
     - taxon chaining: the FooDB food's NCBITaxon to FoodOn food-product classes that FoodOn ties to that taxon.
 
-    FoodMapr pairs pointing at a FoodOn class not loaded (deprecated, or a mirror class) are dropped.
+    FoodMapr pairs pointing at a FoodOn class not loaded (deprecated, or a mirror class) or outside ``FOOD_BRANCHES``
+    are dropped.
     """
     labels = {food.curie: food.name for food in foods}
     known = set(labels)
@@ -134,13 +146,14 @@ def predict_foodb_foodon(
             mapping_tool=FOODMAPR_TOOL,
         )
         for subject, obj in foodmapr_pairs
-        if obj in foodon.labels and subject in known
+        if obj in foodon.labels and foodon.branch[obj] in FOOD_BRANCHES and subject in known
     ]
 
     foodb_names = [(f.curie, f.name) for f in foods if f.name]
     foodb_names += [(f.curie, f.name_scientific) for f in foods if f.name_scientific]
     lexical = [
-        dataclasses.replace(m, comment="") for m in lexical_candidates(foodb_names, foodon.names, labels, foodon.labels)
+        dataclasses.replace(m, comment="")
+        for m in lexical_candidates(foodb_names, food_names(foodon), labels, foodon.labels)
     ]
 
     products_by_taxon = defaultdict(set)

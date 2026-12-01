@@ -17,7 +17,7 @@ def foodon_fixture():
         branch={
             "FOODON:00003476": "food_product",
             "FOODON:03411529": "organism",
-            "FOODON:03301701": "food_product",
+            "FOODON:03301701": "food_material",  # a food product in FoodOn; set to material to test ranking
             "FOODON:03414363": "food_product",
         },
         taxa=defaultdict(set),
@@ -38,11 +38,12 @@ def test_predict_foodon_umls_ranks_food_products_first():
     rows, dropped = predict_foodon_umls(foodon_fixture(), umls)
     assert dropped == []
     by_subject = {m.subject_id: m for m in rows}
-    assert set(by_subject) == {"FOODON:00003476", "FOODON:03411529", "FOODON:03301701"}
+    # "apricot tree" has exact synonym "apricot" but is an organism, so it is never a candidate.
+    assert set(by_subject) == {"FOODON:00003476", "FOODON:03301701"}
     assert all(m.object_label == "Apricots" for m in rows)
-    assert by_subject["FOODON:00003476"].confidence > by_subject["FOODON:03411529"].confidence
-    assert "FoodOn branch: organism" in by_subject["FOODON:03411529"].comment
-    assert "object matches 3 subject(s)" in by_subject["FOODON:00003476"].comment
+    assert by_subject["FOODON:00003476"].confidence > by_subject["FOODON:03301701"].confidence
+    assert "FoodOn branch: food_material" in by_subject["FOODON:03301701"].comment
+    assert "object matches 2 subject(s)" in by_subject["FOODON:00003476"].comment
 
 
 def test_predict_foodb_foodon_merges_tools():
@@ -54,6 +55,7 @@ def test_predict_foodb_foodon_merges_tools():
     foodmapr = [
         ("foodb.food:FOOD00004", "FOODON:03414363"),
         ("foodb.food:FOOD00098", "FOODON:00000000"),  # not a loaded FoodOn class: dropped
+        ("foodb.food:FOOD00098", "FOODON:03411529"),  # an organism: dropped
     ]
     rows = predict_foodb_foodon(foods, foodmapr, foodon_fixture())
     by_pair = {(m.subject_id, m.object_id): m for m in rows}
@@ -64,10 +66,10 @@ def test_predict_foodb_foodon_merges_tools():
     assert kiwi.subject_label == "Kiwi" and kiwi.object_label == "kiwi"
 
     apricot = {o: m for (s, o), m in by_pair.items() if s == "foodb.food:FOOD00099"}
-    assert set(apricot) == {"FOODON:00003476", "FOODON:03411529", "FOODON:03301701"}
+    assert set(apricot) == {"FOODON:00003476", "FOODON:03301701"}  # not the organism "apricot tree"
     assert apricot["FOODON:00003476"].mapping_tool == "artisanal-lexical+artisanal-taxon"
-    assert apricot["FOODON:03411529"].mapping_tool == "artisanal-lexical"  # organism: no taxon product link
-    assert apricot["FOODON:00003476"].confidence > apricot["FOODON:03411529"].confidence
+    assert apricot["FOODON:03301701"].mapping_tool == "artisanal-lexical"  # taxon chaining takes food products only
+    assert apricot["FOODON:00003476"].confidence > apricot["FOODON:03301701"].confidence
     assert not any(s == "foodb.food:FOOD00098" for s, _ in by_pair)
 
 

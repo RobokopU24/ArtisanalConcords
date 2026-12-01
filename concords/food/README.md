@@ -18,10 +18,11 @@ merges accepted rows into one clique. More than one accepted partner for a term 
 have duplicates of their own); each such group is listed in the release's `multi-partner.tsv` for Babel to see.
 
 1. **Map to the food, not the organism or the part.** FoodOn often has several classes for one common name:
-   [`FOODON:03411529`](http://purl.obolibrary.org/obo/FOODON_03411529) "apricot tree" (organism),
-   [`FOODON:00003476`](http://purl.obolibrary.org/obo/FOODON_00003476) "apricot" (food product) and
-   [`FOODON:03301701`](http://purl.obolibrary.org/obo/FOODON_03301701) "apricot (raw)". Reject the organism ("...
-   plant", "... tree") and a plant or animal part named as a part.
+   [`FOODON:03411529`](http://purl.obolibrary.org/obo/FOODON_03411529) "apricot tree" (organism, exact synonym
+   "apricot"), [`FOODON:00003476`](http://purl.obolibrary.org/obo/FOODON_00003476) "apricot" (food product) and
+   [`FOODON:03301701`](http://purl.obolibrary.org/obo/FOODON_03301701) "apricot (raw)". Predictions only offer FoodOn
+   classes under "food product" or "food material", so organisms and parts that FoodOn doesn't classify as food never
+   appear; reject a food-branch class that still names a part rather than the food.
 2. **Qualifiers that keep the food the same food match.** "(raw)", "(whole or pieces)", "(fresh)", "(shell on)" and
    the like describe the food as bought or eaten, so "apricot (raw)" matches UMLS "Apricot" exactly, and so does
    "apricot". Apply this the same way whether or not FoodOn also has an unqualified class: about 30% of FoodOn's
