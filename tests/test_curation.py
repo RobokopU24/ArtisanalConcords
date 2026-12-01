@@ -230,6 +230,7 @@ def test_committed_curations_are_consistent(directory):
     for key in ("predictions_path", "positives_path", "negatives_path", "unsure_path"):
         assert (directory / curator[key]).exists(), curator[key]
     assert (directory / "generate.py").exists()
+    assert (directory / "README.md").exists(), "each curation documents its decisions in a README"
 
 
 def test_cli_status_release_publish(tmp_path, capsys):
