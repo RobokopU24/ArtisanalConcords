@@ -122,3 +122,16 @@ def test_metadata_only_file_is_empty_set(tmp_path):
     path = tmp_path / "unsure.sssom.tsv"
     path.write_text("#mapping_set_id: x\r\n#license: y\r\n")
     assert read_sssom(path) == ({"mapping_set_id": "x", "license": "y"}, [])
+
+
+def test_propagated_slot_from_metadata(tmp_path):
+    # SSSOM Curator's lint moves a constant mapping_tool column into the metadata block.
+    path = tmp_path / "predictions.sssom.tsv"
+    path.write_text(
+        "#mapping_tool: artisanal-lexical\n"
+        "subject_id\tpredicate_id\tobject_id\tmapping_justification\tmapping_tool\n"
+        "A:1\tskos:exactMatch\tB:1\tsemapv:LexicalMatching\t\n"
+        "A:2\tskos:exactMatch\tB:2\tsemapv:LexicalMatching\tFoodMapr\n"
+    )
+    _, rows = read_sssom(path)
+    assert [m.mapping_tool for m in rows] == ["artisanal-lexical", "FoodMapr"]

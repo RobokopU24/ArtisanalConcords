@@ -24,6 +24,11 @@ REQUIRED_COLUMNS = ("subject_id", "predicate_id", "object_id", "mapping_justific
 # curie_map so every prefix in the table can be expanded.
 REQUIRED_METADATA = ("mapping_set_id", "license", "curie_map")
 
+# Row slots that SSSOM lets a file state once in its metadata instead of on every row ("propagatable" slots), which
+# a reader must copy back onto rows that leave them empty. SSSOM Curator's lint moves a column that is the same on
+# every row into the metadata this way (mapping_tool on predictions). Only the ones Mapping has a field for are listed.
+PROPAGATED_SLOTS = ("mapping_tool",)
+
 # Prefixes SSSOM itself uses in predicate and justification columns. Added to every written curie_map so a set's
 # author does not have to declare them.
 BUILTIN_PREFIXES = {
@@ -112,6 +117,9 @@ def read_sssom(path: str | Path) -> tuple[dict, list[Mapping]]:
         if empty:
             raise ValueError(f"{path}:{line_no}: empty required cell(s) {', '.join(empty)}")
         known = {c: row.get(c) or "" for c in _FIELD_COLUMNS if c in row}
+        for slot in PROPAGATED_SLOTS:
+            if not known.get(slot) and metadata.get(slot):
+                known[slot] = str(metadata[slot])
         confidence = known.pop("confidence", "")
         mappings.append(
             Mapping(
