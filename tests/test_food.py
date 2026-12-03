@@ -100,3 +100,34 @@ def test_predict_foodon_umls_drops_one_sided_flavor_and_extract():
     assert {m.object_id for m in dropped} == {"UMLS:C1365537", "UMLS:C9"}
     assert all("on one side only" in m.comment for m in dropped)
     assert kept[0].comment == "subject matches 1 object(s); object matches 1 subject(s); FoodOn branch: food_product"
+
+
+def test_predict_foodon_umls_adds_loose_matches_ranked_lower():
+    f = foodon_fixture()
+    f.labels["FOODON:00009003"] = "haddock food product"
+    f.branch["FOODON:00009003"] = "food_product"
+    f.names = sorted(f.names + [("FOODON:00009003", "haddock food product")])
+    umls = UmlsConcepts(
+        cuis={"UMLS:C0003638", "UMLS:C0452879"},
+        names=[("UMLS:C0003638", "Apricot"), ("UMLS:C0452879", "Haddock (substance)")],
+        labels={"UMLS:C0003638": "Apricots", "UMLS:C0452879": "Haddock (substance)"},
+    )
+    kept, _ = predict_foodon_umls(f, umls)
+    by_pair = {(m.subject_id, m.object_id): m for m in kept}
+    haddock = by_pair[("FOODON:00009003", "UMLS:C0452879")]
+    apricot = by_pair[("FOODON:00003476", "UMLS:C0003638")]
+    assert haddock.mapping_tool == "artisanal-loose"
+    assert "loose name match" in haddock.comment
+    assert haddock.confidence < 1.0 and apricot.mapping_tool == "artisanal-lexical"
+
+
+def test_predict_foodb_foodon_adds_loose_matches():
+    f = foodon_fixture()
+    f.labels["FOODON:00009004"] = "crab food product"
+    f.branch["FOODON:00009004"] = "food_product"
+    f.names = sorted(f.names + [("FOODON:00009004", "crab food product")])
+    foods = [FoodbFood("foodb.food:FOOD00500", "Crabs", "", "")]
+    rows = predict_foodb_foodon(foods, [], f)
+    assert [(m.subject_id, m.object_id, m.mapping_tool) for m in rows] == [
+        ("foodb.food:FOOD00500", "FOODON:00009004", "artisanal-loose")
+    ]

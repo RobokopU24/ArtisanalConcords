@@ -5,8 +5,8 @@ decisions:
 
 | Curation | Subject → object | Status |
 | --- | --- | --- |
-| [`foodon-umls/`](foodon-umls/README.md) | FoodOn class → UMLS concept of semantic type T168 (Food) | first pass done |
-| [`foodb-foodon/`](foodb-foodon/README.md) | FooDB food → FoodOn class | not curated yet |
+| [`foodon-umls/`](foodon-umls/README.md) | FoodOn class → UMLS concept of semantic type T168 (Food) | second pass: 717 loose-match predictions |
+| [`foodb-foodon/`](foodb-foodon/README.md) | FooDB food → FoodOn class | second pass: 352 loose-match predictions |
 
 Background: FoodOn has no cross-references to anything Babel ingests, and FooDB foods only reach FoodOn through an
 automated, error-prone mapping ([NCATSTranslator/Babel#524](https://github.com/NCATSTranslator/Babel/issues/524),

@@ -13,7 +13,12 @@ the decisions specific to this set and the evidence behind each, so they can be 
 ## How predictions are made
 
 `generate.py` matches every FoodOn label and exact synonym against every English, unsuppressed UMLS string of a T168
-concept, after case-folding and collapsing whitespace. A UMLS concept's MeSH and NCIt names are among its strings, so a
+concept, after case-folding and collapsing whitespace. Pairs that miss are tried again with a looser key that also
+ignores word order, plurals, punctuation and filler words such as "food product", "(substance)", "dietary" and "raw"
+(`artisanal-loose` rows, ranked lower). The loose key came from a blind re-curation of this set by a separate agent,
+which found good matches the exact key can't reach: "haddock food product" for "Haddock (substance)", "naan" for
+"Naan bread", "fruit (fresh)" for "Fresh fruit". FoodOn has only an "X food product" class for most fish, shellfish
+and dairy, so these matter. Adding it produced 717 new predictions after the first pass. A UMLS concept's MeSH and NCIt names are among its strings, so a
 match through either counts. Each prediction's `confidence` is a ranking score, not a probability: food-product
 classes and unambiguous matches come first. Pairs that already have a decision are never predicted again, so
 `generate.py` can be re-run whenever a source changes.
