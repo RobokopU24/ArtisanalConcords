@@ -1,0 +1,310 @@
+side	curie	label	n_partners	partners
+object	FOODON:00001817	alcoholic beverage (distilled)	2	foodb.food:FOOD00276 Spirit | foodb.food:FOOD00616 Liquor
+object	FOODON:00002550	tostada (tortilla)	2	foodb.food:FOOD00747 Tostada | foodb.food:FOOD00992 Tostada shell
+object	FOODON:00003003	macadamia nut	2	foodb.food:FOOD00225 Macadamia nut (M. tetraphylla) | foodb.food:FOOD00525 Macadamia nut
+object	FOODON:00003130	gai lan	2	foodb.food:FOOD00258 Kai-lan | foodb.food:FOOD00330 Chinese broccoli
+object	FOODON:00003520	pepper	2	foodb.food:FOOD00040 Pepper | foodb.food:FOOD00233 Pepper (Capsicum)
+object	FOODON:00004356	mustard spinach leaf	2	foodb.food:FOOD00251 Komatsuna | foodb.food:FOOD00414 Mustard spinach
+object	FOODON:00005358	water morning glory leaf	2	foodb.food:FOOD00091 Swamp cabbage | foodb.food:FOOD00977 Water spinach
+object	FOODON:03301123	grape (raw)	2	foodb.food:FOOD00204 Common grape | foodb.food:FOOD00369 Grape
+object	FOODON:03301719	peach (raw)	2	foodb.food:FOOD00149 Peach | foodb.food:FOOD00230 Peach (var.)
+subject	foodb.food:FOOD00002	Savoy cabbage	2	FOODON:00003031 savoy cabbage head (raw) | FOODON:00003684 savoy cabbage head
+subject	foodb.food:FOOD00006	Garden onion	2	FOODON:03316347 onion | FOODON:03411300 onion plant
+subject	foodb.food:FOOD00007	Leek	2	FOODON:00003670 leek | FOODON:03311757 leek (raw)
+subject	foodb.food:FOOD00008	Garlic	3	FOODON:00001895 garlic food product | FOODON:00003582 garlic bulb | FOODON:03305208 garlic bulb (raw)
+subject	foodb.food:FOOD00009	Chives	4	FOODON:00001732 chive food product | FOODON:00003788 chive leaf | FOODON:03000240 chive leaf (whole or pieces) | FOODON:03311167 chive leaf (raw)
+subject	foodb.food:FOOD00011	Cashew nut	3	FOODON:00001688 cashew nut food product | FOODON:00003615 cashew nut | FOODON:03301357 cashew nut (raw)
+subject	foodb.food:FOOD00012	Pineapple	3	FOODON:00002119 pineapple food product | FOODON:00003459 pineapple | FOODON:03301831 pineapple (raw)
+subject	foodb.food:FOOD00014	Custard apple	4	FOODON:00003032 bullocks heart (raw) | FOODON:00003660 custard apple fruit | FOODON:00004808 custard apple food product | FOODON:00005141 bullocks heart
+subject	foodb.food:FOOD00016	Peanut	3	FOODON:00002099 peanut food product | FOODON:00003206 peanut | FOODON:03301299 peanut (raw)
+subject	foodb.food:FOOD00018	Horseradish	3	FOODON:00003698 horseradish root | FOODON:03305494 horseradish (prepared) | FOODON:03316284 horseradish
+subject	foodb.food:FOOD00019	Tarragon	3	FOODON:00002311 tarragon food product | FOODON:00003036 tarragon leaf (fresh) | FOODON:00003812 tarragon leaf
+subject	foodb.food:FOOD00021	Asparagus	2	FOODON:00003458 asparagus spear | FOODON:03311349 asparagus spear (raw)
+subject	foodb.food:FOOD00022	Oat	3	FOODON:00001189 oat food product | FOODON:00003429 oat | FOODON:03309855 whole oats (raw)
+subject	foodb.food:FOOD00023	Star fruit	3	FOODON:00003101 star fruit | FOODON:00003102 star fruit food product | FOODON:00004646 star fruit (raw)
+subject	foodb.food:FOOD00024	Brazil nut	2	FOODON:00001663 brazil nut food product | FOODON:03301821 brazilnut (raw)
+subject	foodb.food:FOOD00029	Rape	2	FOODON:00003407 rapeseed | FOODON:03310112 rapeseed (dried)
+subject	foodb.food:FOOD00032	Brussel sprouts	3	FOODON:00001670 brussels sprout food product | FOODON:03301714 brussels sprout (raw) | FOODON:03311885 brussels sprout
+subject	foodb.food:FOOD00035	Chinese cabbage	3	FOODON:00003662 chinese cabbage head | FOODON:00003663 chinese cabbage food product | FOODON:03310104 chinese cabbage head (raw)
+subject	foodb.food:FOOD00036	Turnip	3	FOODON:00002324 turnip food product | FOODON:00003447 turnip | FOODON:03307633 turnip (raw)
+subject	foodb.food:FOOD00037	Pigeon pea	4	FOODON:00002115 pigeon pea vegetable food product | FOODON:00002780 pigeon pea food product | FOODON:00002781 pigeon pea | FOODON:03306815 pigeon pea (raw)
+subject	foodb.food:FOOD00039	Capers	2	FOODON:00001681 caper food product | FOODON:00003493 caper
+subject	foodb.food:FOOD00040	Pepper	2	FOODON:00003520 pepper | FOODON:03309928 pepper (raw)
+subject	foodb.food:FOOD00041	Papaya	4	FOODON:00002081 papaya food product | FOODON:00003540 papaya | FOODON:03000228 papaya (whole or pieces) | FOODON:03301830 papaya (raw)
+subject	foodb.food:FOOD00044	Pecan nut	3	FOODON:00002107 pecan nut food product | FOODON:00003699 pecan | FOODON:03315232 pecan nut (raw)
+subject	foodb.food:FOOD00045	Chestnut	3	FOODON:00001722 chestnut food product | FOODON:00003563 chestnut | FOODON:03310978 chestnut (raw)
+subject	foodb.food:FOOD00047	Chickpea	3	FOODON:00001199 chickpea food product | FOODON:03000123 chickpea (raw) | FOODON:03306811 chickpea
+subject	foodb.food:FOOD00052	Watermelon	3	FOODON:00002343 watermelon food product | FOODON:00003673 watermelon | FOODON:03301040 watermelon (raw)
+subject	foodb.food:FOOD00053	Lime	2	FOODON:00003661 lime | FOODON:03305086 lime (raw)
+subject	foodb.food:FOOD00054	Lemon	3	FOODON:00001995 lemon food product | FOODON:03301441 lemon (raw) | FOODON:03315104 lemon
+subject	foodb.food:FOOD00057	Sweet orange	2	FOODON:03309832 orange (raw) | FOODON:03315106 orange (fruit)
+subject	foodb.food:FOOD00059	Arabica coffee	2	FOODON:00003063 arabica coffee (liquid) | FOODON:00003399 arabica coffee bean
+subject	foodb.food:FOOD00061	Coriander	3	FOODON:00001763 coriander food product | FOODON:03000222 coriander (whole or pieces) | FOODON:03310370 coriander
+subject	foodb.food:FOOD00063	Saffron	3	FOODON:00003043 saffron food product | FOODON:00003441 saffron thread | FOODON:03301867 saffron (ground)
+subject	foodb.food:FOOD00064	Muskmelon	2	FOODON:00003596 muskmelon | FOODON:03309692 muskmelon (raw)
+subject	foodb.food:FOOD00065	Cucumber	4	FOODON:00001795 cucumber food product | FOODON:00003415 cucumber | FOODON:03000229 cucumber (whole or pieces) | FOODON:03301545 cucumber (raw)
+subject	foodb.food:FOOD00067	Cumin	3	FOODON:00003024 cumin seed (dried) | FOODON:00003396 cumin seed | FOODON:03311872 cumin food product
+subject	foodb.food:FOOD00068	Turmeric	3	FOODON:00002323 turmeric food product | FOODON:00003753 turmeric root | FOODON:03310841 turmeric (ground)
+subject	foodb.food:FOOD00069	Quince	3	FOODON:00002182 quince food product | FOODON:00003724 quince | FOODON:03302976 quince (raw)
+subject	foodb.food:FOOD00071	Globe artichoke	3	FOODON:00001617 artichoke vegetable food product | FOODON:00003573 artichoke head | FOODON:03301369 artichoke head (raw)
+subject	foodb.food:FOOD00074	Cardamom	3	FOODON:00001683 cardamom food product | FOODON:00003792 cardamom seed | FOODON:03000246 cardamom seed (whole or pieces)
+subject	foodb.food:FOOD00076	Loquat	2	FOODON:00003181 loquat (raw) | FOODON:03309756 loquat food product
+subject	foodb.food:FOOD00081	Fig	3	FOODON:00001851 fig food product | FOODON:00003266 fig | FOODON:03301804 fig (raw)
+subject	foodb.food:FOOD00082	Fennel	2	FOODON:00004265 fennel food product | FOODON:03000244 fennel (whole or pieces)
+subject	foodb.food:FOOD00083	Strawberry	3	FOODON:00002282 strawberry food product | FOODON:00003443 strawberry | FOODON:03301722 strawberry (raw)
+subject	foodb.food:FOOD00086	Sunflower	2	FOODON:00002294 sunflower food product | FOODON:03309753 sunflower (raw)
+subject	foodb.food:FOOD00087	Sea-buckthornberry	2	FOODON:00003106 sea-buckthorn food product | FOODON:00003107 sea buckthorn berry
+subject	foodb.food:FOOD00088	Barley	2	FOODON:00001191 barley food product | FOODON:00003108 barley seed (raw)
+subject	foodb.food:FOOD00090	Star anise	2	FOODON:00003094 star anise food product | FOODON:00003502 star anise
+subject	foodb.food:FOOD00092	Sweet potato	3	FOODON:00002297 sweet potato food product | FOODON:00003445 sweet potato | FOODON:03301717 sweet potato (raw)
+subject	foodb.food:FOOD00093	Black walnut	3	FOODON:00001652 black walnut food product | FOODON:00003611 black walnut | FOODON:03306516 black walnut (raw)
+subject	foodb.food:FOOD00094	Common walnut	2	FOODON:00001833 english walnut food product | FOODON:00004148 english walnut
+subject	foodb.food:FOOD00095	Lettuce	3	FOODON:00001998 lettuce head food product | FOODON:00003507 lettuce head (anatomical) | FOODON:03000239 lettuce head (whole or pieces)
+subject	foodb.food:FOOD00098	Lentils	3	FOODON:00001997 lentil food product | FOODON:03000103 lentil (raw) | FOODON:03310641 lentil
+subject	foodb.food:FOOD00099	Garden cress	2	FOODON:03000033 garden cress leaf | FOODON:03000034 garden cress food product
+subject	foodb.food:FOOD00101	Flaxseed	4	FOODON:00001859 flaxseed food product | FOODON:00001860 flax vegetable food product | FOODON:00003683 flaxseed | FOODON:03309718 flaxseed (raw)
+subject	foodb.food:FOOD00103	Lichee	2	FOODON:00002006 lychee food product | FOODON:00003099 lychee
+subject	foodb.food:FOOD00105	Apple	4	FOODON:00001611 apple food product | FOODON:00002473 apple | FOODON:03301710 apple (raw) | FOODON:03310788 apple (whole or pieces)
+subject	foodb.food:FOOD00106	Mango	4	FOODON:00002020 mango food product | FOODON:00003538 mango | FOODON:03000217 mango (whole or pieces) | FOODON:03301813 mango (raw)
+subject	foodb.food:FOOD00108	Lemon balm	3	FOODON:00003725 lemon balm food product | FOODON:00003726 lemon balm leaf | FOODON:03311048 lemon balm leaf (raw)
+subject	foodb.food:FOOD00113	Peppermint	3	FOODON:00002112 peppermint food product | FOODON:03303920 peppermint | FOODON:03311063 peppermint leaf
+subject	foodb.food:FOOD00116	Mulberry	3	FOODON:00003134 mulberry food product | FOODON:00003135 mulberry (raw) | FOODON:00003676 mulberry
+subject	foodb.food:FOOD00118	Nutmeg	3	FOODON:00002061 nutmeg food product | FOODON:03301528 nutmeg seed (ground) | FOODON:03316426 nutmeg seed
+subject	foodb.food:FOOD00121	Olive	3	FOODON:00002066 olive food product | FOODON:03301260 olive (raw) | FOODON:03317509 olive
+subject	foodb.food:FOOD00124	Common oregano	2	FOODON:03301482 oregano (ground) | FOODON:03301557 oregano leaf
+subject	foodb.food:FOOD00125	Rice	3	FOODON:00001185 rice food product | FOODON:00004327 rice | FOODON:03301641 rice kernel food product
+subject	foodb.food:FOOD00126	Millet	3	FOODON:00001758 common millet food product | FOODON:00002038 millet food product | FOODON:03309702 millet seed (dried)
+subject	foodb.food:FOOD00128	Passion fruit	4	FOODON:00002086 passion food product | FOODON:00003675 passion fruit | FOODON:00005455 passion fruit food product | FOODON:03309552 passion fruit (raw)
+subject	foodb.food:FOOD00129	Parsnip	3	FOODON:00002085 parsnip food product | FOODON:00003693 parsnip | FOODON:03307242 parsnip (raw)
+subject	foodb.food:FOOD00130	Avocado	3	FOODON:00001625 avocado food product | FOODON:00003600 avocado | FOODON:03305236 avocado (raw)
+subject	foodb.food:FOOD00131	Parsley	3	FOODON:00002084 parsley food product | FOODON:00002942 parsley leaf | FOODON:03000230 parsley (whole or pieces)
+subject	foodb.food:FOOD00132	Scarlet bean	2	FOODON:00003164 scarlet runner bean food product | FOODON:00003165 scarlet runner bean pod
+subject	foodb.food:FOOD00133	Lima bean	3	FOODON:00002000 lima bean food product | FOODON:00002816 lima bean (raw) | FOODON:03302053 lima bean
+subject	foodb.food:FOOD00134	Common bean	2	FOODON:00001757 common bean food product | FOODON:00003403 common bean
+subject	foodb.food:FOOD00135	Date	3	FOODON:00001803 date food product | FOODON:03301246 date (fruit) | FOODON:03304506 date (raw)
+subject	foodb.food:FOOD00136	Black chokeberry	2	FOODON:00004585 black chokeberry | FOODON:00004586 black chokeberry (raw)
+subject	foodb.food:FOOD00138	Pine nut	3	FOODON:00003115 pine nut food product | FOODON:03306517 pine nut kernel | FOODON:03309360 pine nut kernel (raw)
+subject	foodb.food:FOOD00140	Pistachio	2	FOODON:00003691 pistachio nut | FOODON:03301825 pistachio nut (raw)
+subject	foodb.food:FOOD00142	Purslane	2	FOODON:00003711 purslane leaf | FOODON:03310120 purslane leaf (raw)
+subject	foodb.food:FOOD00144	Apricot	3	FOODON:00001615 apricot food product | FOODON:00003476 apricot | FOODON:03301701 apricot (raw)
+subject	foodb.food:FOOD00145	Sweet cherry	2	FOODON:00003413 sweet cherry | FOODON:03311457 sweet cherry (raw)
+subject	foodb.food:FOOD00146	Sour cherry	2	FOODON:00003534 sour cherry | FOODON:00004218 sour cherry (raw)
+subject	foodb.food:FOOD00147	European plum	2	FOODON:00004149 European plum | FOODON:00004150 european plum (raw)
+subject	foodb.food:FOOD00148	Almond	4	FOODON:00001587 almond food product | FOODON:00003523 almond | FOODON:03000218 almond (whole or pieces) | FOODON:03301355 almond (raw)
+subject	foodb.food:FOOD00149	Peach	3	FOODON:00002095 peach food product | FOODON:03301719 peach (raw) | FOODON:03315502 peach
+subject	foodb.food:FOOD00150	Guava	3	FOODON:00001940 guava food product | FOODON:00003622 guava | FOODON:03305317 guava (raw)
+subject	foodb.food:FOOD00151	Pomegranate	3	FOODON:00003065 pomegranate food product | FOODON:00003066 pomegranate (raw) | FOODON:00003679 pomegranate
+subject	foodb.food:FOOD00152	Pear	3	FOODON:00002101 pear food product | FOODON:00003041 pear | FOODON:03301724 pear (raw)
+subject	foodb.food:FOOD00153	Radish	3	FOODON:00002184 radish food product | FOODON:00003431 radish | FOODON:03304656 radish (raw)
+subject	foodb.food:FOOD00154	Garden rhubarb	2	FOODON:00003432 rhubarb stalk | FOODON:03309858 rhubarb stalk (raw)
+subject	foodb.food:FOOD00156	Redcurrant	3	FOODON:00002459 red currant food product | FOODON:00003008 red currant (raw) | FOODON:00003766 red currant
+subject	foodb.food:FOOD00157	Gooseberry	3	FOODON:00001914 gooseberry food product | FOODON:00003543 gooseberry | FOODON:00005310 gooseberry (raw)
+subject	foodb.food:FOOD00159	Rosemary	2	FOODON:00002212 rosemary food product | FOODON:00003809 rosemary leaf
+subject	foodb.food:FOOD00161	Cloudberry	3	FOODON:00001744 cloudberry food product | FOODON:00003480 cloudberry | FOODON:00005182 cloudberry (raw)
+subject	foodb.food:FOOD00162	Red raspberry	2	FOODON:00003729 red raspberry | FOODON:03307161 red raspberry (raw)
+subject	foodb.food:FOOD00163	Black raspberry	3	FOODON:00001651 black raspberry food product | FOODON:00003490 black raspberry | FOODON:03311399 black raspberry (raw)
+subject	foodb.food:FOOD00164	Sorrel	3	FOODON:00003093 sorrel food product | FOODON:00003647 sorrel leaf | FOODON:03310121 sorrel leaf (raw)
+subject	foodb.food:FOOD00169	Rye	2	FOODON:00001190 rye food product | FOODON:00003734 rye kernel
+subject	foodb.food:FOOD00170	Sesame	2	FOODON:00002232 sesame food product | FOODON:03310306 sesame seed
+subject	foodb.food:FOOD00172	Cherry tomato	2	FOODON:00003773 miniature tomato | FOODON:03311800 miniature tomato (raw)
+subject	foodb.food:FOOD00174	Eggplant	3	FOODON:00001830 eggplant food product | FOODON:00003618 eggplant | FOODON:03309709 eggplant (raw)
+subject	foodb.food:FOOD00175	Potato	4	FOODON:00001148 potato food product | FOODON:03301449 potato (raw) | FOODON:03315354 potato | FOODON:03317077 potato product
+subject	foodb.food:FOOD00177	Sorghum	2	FOODON:00001187 sorghum food product | FOODON:03309978 sorghum kernel
+subject	foodb.food:FOOD00178	Spinach	3	FOODON:00002269 spinach food product | FOODON:03000221 spinach (whole or pieces) | FOODON:03301716 spinach leaf (raw)
+subject	foodb.food:FOOD00179	Cloves	3	FOODON:00001745 clove food product | FOODON:00003793 clove (spice) | FOODON:03301176 clove (dried)
+subject	foodb.food:FOOD00180	Tamarind	3	FOODON:00002309 tamarind food product | FOODON:00003674 tamarind pod | FOODON:03309932 tamarind pod (raw)
+subject	foodb.food:FOOD00181	Dandelion	2	FOODON:00002435 dandelion food product | FOODON:03000070 dandelion leaf
+subject	foodb.food:FOOD00182	Cocoa bean	2	FOODON:00003613 cocoa bean | FOODON:03301071 cocoa bean (raw)
+subject	foodb.food:FOOD00193	Bilberry	2	FOODON:00004640 bilberry | FOODON:00004717 bilberry food product
+subject	foodb.food:FOOD00194	Lingonberry	3	FOODON:00002003 lingonberry food product | FOODON:00003542 lingonberry | FOODON:03306104 lingonberry (raw)
+subject	foodb.food:FOOD00197	Broad bean	3	FOODON:00001665 broad bean food product | FOODON:00002818 broad bean (raw) | FOODON:03301227 broad bean
+subject	foodb.food:FOOD00198	Adzuki bean	3	FOODON:00002431 adzuki bean food product | FOODON:00002758 adzuki bean (raw) | FOODON:03315361 adzuki bean
+subject	foodb.food:FOOD00200	Mung bean	3	FOODON:00002046 mung bean food product | FOODON:03000088 mung bean (raw) | FOODON:03301275 mung bean
+subject	foodb.food:FOOD00202	Cowpea	2	FOODON:00003414 cowpea | FOODON:03309834 cowpea (raw)
+subject	foodb.food:FOOD00208	Banana	3	FOODON:00001628 banana food product | FOODON:00004183 banana | FOODON:00004184 banana (raw)
+subject	foodb.food:FOOD00215	Celery stalks	2	FOODON:00003411 celery stalk | FOODON:03301727 celery stalk (raw)
+subject	foodb.food:FOOD00219	Ginseng	3	FOODON:00001904 ginseng food product | FOODON:03301402 ginseng | FOODON:03315291 ginseng product
+subject	foodb.food:FOOD00224	Longan	2	FOODON:00003168 longan (raw) | FOODON:00003677 longan
+subject	foodb.food:FOOD00228	Fox grape	2	FOODON:00005184 fox grape | FOODON:00005185 fox grape (raw)
+subject	foodb.food:FOOD00229	Nectarine	2	FOODON:00003585 nectarine | FOODON:03301107 nectarine (raw)
+subject	foodb.food:FOOD00233	Pepper (Capsicum)	2	FOODON:00003520 pepper | FOODON:03301174 capsicum pepper (raw)
+subject	foodb.food:FOOD00234	Rambutan	2	FOODON:00003169 rambutan (raw) | FOODON:00003720 rambutan
+subject	foodb.food:FOOD00241	Welsh onion	3	FOODON:00003172 welsh onion | FOODON:03000021 welsh onion (raw) | FOODON:03412418 welsh onion plant
+subject	foodb.food:FOOD00243	Shallot	3	FOODON:00002234 shallot food product | FOODON:00003019 shallot (raw) | FOODON:00003748 shallot
+subject	foodb.food:FOOD00245	Carrot	3	FOODON:00001687 carrot food product | FOODON:00003408 carrot root | FOODON:03301570 carrot root (raw)
+subject	foodb.food:FOOD00256	Grapefruit	3	FOODON:00001929 grapefruit food product | FOODON:00003554 grapefruit | FOODON:03301702 grapefruit (raw)
+subject	foodb.food:FOOD00261	Daikon radish	2	FOODON:00003076 daikon (raw) | FOODON:00003666 daikon
+subject	foodb.food:FOOD00262	Black radish	2	FOODON:00003075 black radish (raw) | FOODON:00003612 black radish
+subject	foodb.food:FOOD00273	Pasta	2	FOODON:00001211 pasta food product | FOODON:03306347 pasta
+subject	foodb.food:FOOD00279	Abalone	2	FOODON:00001575 abalone food product | FOODON:03308215 abalone (raw)
+subject	foodb.food:FOOD00280	Abiyuch	2	FOODON:00003070 sacred pear (raw) | FOODON:00003687 sacred pear
+subject	foodb.food:FOOD00281	Acerola	3	FOODON:00002001 acerola food product | FOODON:00003593 acerola | FOODON:03310823 acerola (raw)
+subject	foodb.food:FOOD00283	Winter squash	2	FOODON:00003946 winter squash | FOODON:00004565 winter squash (raw)
+subject	foodb.food:FOOD00286	Alfalfa	2	FOODON:00001582 alfalfa food product | FOODON:03301342 alfalfa
+subject	foodb.food:FOOD00287	Allspice	2	FOODON:00002667 allspice | FOODON:03301554 allspice (ground)
+subject	foodb.food:FOOD00290	Arrowroot	2	FOODON:00003068 arrowroot (raw) | FOODON:00003602 arrowroot
+subject	foodb.food:FOOD00291	Asian pear	2	FOODON:00003069 asian pear (raw) | FOODON:00003607 asian pear
+subject	foodb.food:FOOD00292	Atlantic herring	2	FOODON:00001622 atlantic herring food product | FOODON:03308102 atlantic herring (raw)
+subject	foodb.food:FOOD00297	Bamboo shoots	2	FOODON:00005324 bamboo shoot | FOODON:03307912 bamboo shoot (raw)
+subject	foodb.food:FOOD00298	Striped bass	2	FOODON:03308527 striped bass (raw) | FOODON:03311338 rockfish raw
+subject	foodb.food:FOOD00303	Blue crab	2	FOODON:00002885 blue crabmeat | FOODON:03308366 blue crab (raw)
+subject	foodb.food:FOOD00306	Bluefish	2	FOODON:00001659 bluefish food product | FOODON:03306976 bluefish (raw)
+subject	foodb.food:FOOD00309	Breadfruit	3	FOODON:00003628 breadfruit | FOODON:00005226 breadfruit food product | FOODON:03305285 breadfruit (raw)
+subject	foodb.food:FOOD00312	Buffalo	2	FOODON:02021000 buffalo food product | FOODON:03301322 piece of water buffalo meat (raw)
+subject	foodb.food:FOOD00316	Butternut	2	FOODON:00005348 butternut | FOODON:03302630 butternut (raw)
+subject	foodb.food:FOOD00317	Butternut squash	2	FOODON:00002981 butternut squash (raw) | FOODON:00005354 butternut squash
+subject	foodb.food:FOOD00320	Natal plum	2	FOODON:00003680 natal plum | FOODON:03306891 natal plum (raw)
+subject	foodb.food:FOOD00323	Cassava	3	FOODON:00001692 cassava food product | FOODON:00003409 cassava | FOODON:03302304 cassava (raw)
+subject	foodb.food:FOOD00324	Channel catfish	2	FOODON:00001711 channel catfish food product | FOODON:03308001 channel catfish (raw)
+subject	foodb.food:FOOD00325	Chayote	2	FOODON:00003653 chayote | FOODON:03311502 chayote (raw)
+subject	foodb.food:FOOD00331	Chinese chestnut	2	FOODON:00004260 chinese chestnut | FOODON:00004261 chinese chestnut (raw)
+subject	foodb.food:FOOD00332	Chinese water chestnut	2	FOODON:00002342 water chestnut food product | FOODON:03302970 water chestnut (raw)
+subject	foodb.food:FOOD00342	Catjang pea	2	FOODON:00003128 catjang pea (raw) | FOODON:00003779 catjang pea
+subject	foodb.food:FOOD00346	Cusk	3	FOODON:00001798 cusk food product | FOODON:03308034 cusk (raw) | FOODON:03309912 moonfish (raw)
+subject	foodb.food:FOOD00349	Devilfish	2	FOODON:00001807 devilfish food product | FOODON:03309279 devilfish (raw)
+subject	foodb.food:FOOD00352	Freshwater drum	2	FOODON:00001876 freshwater drum food product | FOODON:03308888 freshwater drum (raw)
+subject	foodb.food:FOOD00355	Durian	2	FOODON:00003121 durian (raw) | FOODON:00003665 durian
+subject	foodb.food:FOOD00358	Elderberry	3	FOODON:00002437 elderberry food product | FOODON:00003678 elderberry | FOODON:03311347 elderberry (raw)
+subject	foodb.food:FOOD00364	Turbot	2	FOODON:00002321 turbot food product | FOODON:03307992 turbot (raw)
+subject	foodb.food:FOOD00365	Fireweed	2	FOODON:03000072 fireweed food product | FOODON:03000073 fireweed leaf
+subject	foodb.food:FOOD00367	Ginkgo nuts	2	FOODON:00003090 ginkgo nut (raw) | FOODON:00003397 ginkgo nut
+subject	foodb.food:FOOD00369	Grape	2	FOODON:00003417 grape | FOODON:03301123 grape (raw)
+subject	foodb.food:FOOD00372	Grouper	2	FOODON:00001938 grouper food product | FOODON:03308027 grouper (raw)
+subject	foodb.food:FOOD00374	Haddock	2	FOODON:00001941 haddock food product | FOODON:03308024 haddock (raw)
+subject	foodb.food:FOOD00376	Hazelnut	2	FOODON:00002932 hazelnut food product | FOODON:00002933 hazelnut
+subject	foodb.food:FOOD00380	Alaska blueberry	2	FOODON:00004208 Alaska blueberry | FOODON:00004209 Alaska blueberry (raw)
+subject	foodb.food:FOOD00381	Hyacinth bean	3	FOODON:00001208 hyacinth bean food product | FOODON:03000096 hyacinth bean (raw) | FOODON:03309749 hyacinth bean
+subject	foodb.food:FOOD00384	Jackfruit	3	FOODON:00003087 jackfruit (raw) | FOODON:00003456 jackfruit food product | FOODON:00003457 jackfruit
+subject	foodb.food:FOOD00385	Japanese chestnut	2	FOODON:00003085 japanese chestnut (raw) | FOODON:00003654 japanese chestnut
+subject	foodb.food:FOOD00387	Jerusalem artichoke	3	FOODON:00001979 jerusalem artichoke food product | FOODON:00003706 jerusalem artichoke | FOODON:03301370 jerusalem artichoke (raw)
+subject	foodb.food:FOOD00388	Jujube	2	FOODON:00002487 jujube fruit (raw) | FOODON:00003652 jujube fruit
+subject	foodb.food:FOOD00390	Kale	3	FOODON:00001981 kale food product | FOODON:03000235 kale (whole or pieces) | FOODON:03304859 kale leaf (raw)
+subject	foodb.food:FOOD00393	Kumquat	3	FOODON:00001990 kumquat food product | FOODON:00003686 kumquat | FOODON:03306597 kumquat (raw)
+subject	foodb.food:FOOD00400	Loganberry	3	FOODON:00002008 loganberry food product | FOODON:00003479 loganberry | FOODON:03302049 loganberry (raw)
+subject	foodb.food:FOOD00403	White lupine	2	FOODON:00003757 white lupine bean | FOODON:03309956 white lupine (raw)
+subject	foodb.food:FOOD00406	Purple mangosteen	2	FOODON:00003110 mangosteen food product | FOODON:00003568 mangosteen
+subject	foodb.food:FOOD00408	Milkfish	3	FOODON:00002037 milkfish food product | FOODON:03309108 milkfish (raw) | FOODON:03309109 salmon herring
+subject	foodb.food:FOOD00410	Moth bean	3	FOODON:00002692 moth bean food product | FOODON:00002817 moth bean (raw) | FOODON:03309719 moth bean
+subject	foodb.food:FOOD00411	Mountain yam	2	FOODON:00003082 mountain yam | FOODON:03000150 mountain yam (raw)
+subject	foodb.food:FOOD00414	Mustard spinach	2	FOODON:00004355 mustard spinach food product | FOODON:00004356 mustard spinach leaf
+subject	foodb.food:FOOD00415	New Zealand spinach	2	FOODON:03000083 New Zealand spinach food product | FOODON:03000084 New Zealand spinach leaf
+subject	foodb.food:FOOD00420	Okra	3	FOODON:00002064 okra food product | FOODON:00003681 okra pod | FOODON:03301828 okra (raw)
+subject	foodb.food:FOOD00431	Northern pike	2	FOODON:03309125 northern pike (raw) | FOODON:03309126 arctic pike (raw)
+subject	foodb.food:FOOD00432	Pili nut	2	FOODON:00003722 pili nut | FOODON:03301824 pili nut (raw)
+subject	foodb.food:FOOD00441	Quinoa	3	FOODON:00001192 quinoa food product | FOODON:00004188 quinoa seed | FOODON:03310193 quinoa seed (dried)
+subject	foodb.food:FOOD00444	Rainbow trout	2	FOODON:00002185 rainbow trout food product | FOODON:03308453 rainbow trout (raw)
+subject	foodb.food:FOOD00446	Rose hip	2	FOODON:00003746 rose hip | FOODON:03304566 rose hip (raw)
+subject	foodb.food:FOOD00447	Roselle	2	FOODON:00003092 roselle food product | FOODON:00004243 roselle calyx
+subject	foodb.food:FOOD00449	Sablefish	2	FOODON:00002216 sablefish food product | FOODON:03309439 sablefish (raw)
+subject	foodb.food:FOOD00451	Chum salmon	2	FOODON:00001736 chum salmon food product | FOODON:03308222 chum salmon (raw)
+subject	foodb.food:FOOD00452	Coho salmon	2	FOODON:00001752 coho salmon food product | FOODON:03308314 coho salmon (raw)
+subject	foodb.food:FOOD00453	Sockeye salmon	2	FOODON:00002248 sockeye salmon food product | FOODON:03308212 sockeye salmon (raw)
+subject	foodb.food:FOOD00454	Chinook salmon	2	FOODON:00001731 chinook salmon food product | FOODON:03308555 chinook salmon (raw)
+subject	foodb.food:FOOD00456	Salmonberry	2	FOODON:00003119 salmonberry (raw) | FOODON:00003689 salmonberry
+subject	foodb.food:FOOD00458	Sapodilla	2	FOODON:00004249 sapodilla food product | FOODON:00004250 sapodilla fruit
+subject	foodb.food:FOOD00462	Scallop	2	FOODON:00002227 scallop food product | FOODON:03302374 scallop (raw)
+subject	foodb.food:FOOD00466	Bearded seal	2	FOODON:02022128 bearded seal food product | FOODON:02022133 piece of bearded seal
+subject	foodb.food:FOOD00467	Ringed seal	2	FOODON:02022551 ringed seal food product | FOODON:02022556 piece of ringed seal
+subject	foodb.food:FOOD00468	Sea trout	2	FOODON:03308025 sea trout (raw) | FOODON:03411479 brown trout
+subject	foodb.food:FOOD00471	Shark	2	FOODON:00002235 shark food product | FOODON:03309626 shark (raw)
+subject	foodb.food:FOOD00476	Skipjack tuna	2	FOODON:00002241 skipjack tuna food product | FOODON:03308719 skipjack tuna (raw)
+subject	foodb.food:FOOD00477	Snapper	2	FOODON:00002246 snapper food product | FOODON:03308016 snapper (raw)
+subject	foodb.food:FOOD00478	Soursop	3	FOODON:00002937 soursop | FOODON:00003789 soursop food product | FOODON:03305318 soursop (raw)
+subject	foodb.food:FOOD00479	Spelt	2	FOODON:00003154 spelt kernel | FOODON:00004434 spelt food product
+subject	foodb.food:FOOD00482	Strawberry guava	3	FOODON:00004224 strawberry guava | FOODON:00004225 strawberry guava (raw) | FOODON:00004226 strawberry guava food product
+subject	foodb.food:FOOD00496	Walleye	2	FOODON:03307398 blue pike (raw) | FOODON:03307399 walleye (raw)
+subject	foodb.food:FOOD00497	Alaska pollock	2	FOODON:03309141 alaska pollock (raw) | FOODON:03411843 alaska pollock
+subject	foodb.food:FOOD00504	Whiting	2	FOODON:00002363 whiting food product | FOODON:03309088 whiting (raw)
+subject	foodb.food:FOOD00507	Winged bean	4	FOODON:00001202 winged bean food product | FOODON:00002810 winged bean (raw) | FOODON:00003308 winged bean pod | FOODON:03310299 winged bean
+subject	foodb.food:FOOD00508	Yam	3	FOODON:00002368 yam food product | FOODON:00003448 yam | FOODON:03307043 yam (raw)
+subject	foodb.food:FOOD00509	Jicama	2	FOODON:00003739 jicama tuber | FOODON:03309754 jicama tuber (raw)
+subject	foodb.food:FOOD00511	Yellowfin tuna	2	FOODON:00002371 yellowfin tuna food product | FOODON:03308461 yellowfin tuna (raw)
+subject	foodb.food:FOOD00512	Yellowtail amberjack	3	FOODON:03308217 california yellowtail (raw) | FOODON:03308460 yellowtail (raw) | FOODON:03308708 yellowtail (canned)
+subject	foodb.food:FOOD00514	Albacore tuna	2	FOODON:00001578 albacore food product | FOODON:03308446 albacore (raw)
+subject	foodb.food:FOOD00516	Atlantic halibut	2	FOODON:00001621 atlantic halibut food product | FOODON:03309083 atlantic halibut (raw)
+subject	foodb.food:FOOD00518	Pacific salmon	2	FOODON:00002075 pacific salmon food product | FOODON:03304157 pacific salmon (raw)
+subject	foodb.food:FOOD00519	Smelt	2	FOODON:00002242 smelt food product | FOODON:03307707 smelt (raw)
+subject	foodb.food:FOOD00522	Snow crab	3	FOODON:00002247 snow crab food product | FOODON:03308187 snow crab (raw) | FOODON:03411497 snow crab
+subject	foodb.food:FOOD00525	Macadamia nut	3	FOODON:00003003 macadamia nut | FOODON:00004093 macadamia nut food product | FOODON:03306521 macadamia nut (raw)
+subject	foodb.food:FOOD00532	Squid	2	FOODON:00002273 squid food product | FOODON:03310077 squid raw
+subject	foodb.food:FOOD00533	Shrimp	2	FOODON:00002239 shrimp food product | FOODON:03301837 shrimp (raw)
+subject	foodb.food:FOOD00534	Crayfish	2	FOODON:00001789 crayfish food product | FOODON:03308374 crayfish (raw)
+subject	foodb.food:FOOD00540	Yardlong bean	2	FOODON:03000097 asparagus bean | FOODON:03310435 asparagus bean pod
+subject	foodb.food:FOOD00542	Boysenberry	3	FOODON:00001662 boysenberry food product | FOODON:00003556 boysenberry | FOODON:03302050 boysenberry (raw)
+subject	foodb.food:FOOD00545	Rowal	2	FOODON:00004245 rowal food product | FOODON:00004246 rowal fruit
+subject	foodb.food:FOOD00553	Oyster mushroom	3	FOODON:03306534 oyster mushroom (raw) | FOODON:03411632 oyster mushroom | FOODON:03413796 pearl oyster mushroom
+subject	foodb.food:FOOD00563	Agave	3	FOODON:00002423 agave food product | FOODON:00005198 agave | FOODON:00005199 agave (raw)
+subject	foodb.food:FOOD00566	Anchovy	3	FOODON:00001589 anchovy food product | FOODON:03301918 anchovy (raw) | FOODON:03316282 anchovy
+subject	foodb.food:FOOD00569	Chanterelle	2	FOODON:00003529 chanterelle mushroom | FOODON:03411569 golden chanterelle
+subject	foodb.food:FOOD00570	Sturgeon	2	FOODON:00002284 sturgeon food product | FOODON:03310972 sturgeon raw
+subject	foodb.food:FOOD00572	Cinnamon	2	FOODON:00001738 cinnamon food product | FOODON:03301175 cinnamon
+subject	foodb.food:FOOD00594	Persimmon	3	FOODON:00002497 persimmon food product | FOODON:00003723 persimmon | FOODON:03311790 persimmon (raw)
+subject	foodb.food:FOOD00595	Pikeperch	2	FOODON:03308068 pike perch (raw) | FOODON:03309130 ocean pike (raw)
+subject	foodb.food:FOOD00603	Snail	3	FOODON:00002244 snail food product | FOODON:03304515 snail (raw) | FOODON:03412114 snail
+subject	foodb.food:FOOD00608	Walnut	4	FOODON:00002338 walnut food product | FOODON:03301364 walnut | FOODON:03315233 walnut (raw) | FOODON:03316466 walnut (whole or pieces)
+subject	foodb.food:FOOD00617	Cheese	2	FOODON:00001013 cheese food product | FOODON:03000287 cheese
+subject	foodb.food:FOOD00618	Milk (Cow)	3	FOODON:02020891 cow milk | FOODON:03302116 cow milk (liquid) | FOODON:03307455 cow milk (raw)
+subject	foodb.food:FOOD00621	Bean	3	FOODON:00001635 bean food product | FOODON:00002753 bean | FOODON:03301403 bean (raw)
+subject	foodb.food:FOOD00624	Ice cream	2	FOODON:00001045 ice cream food product | FOODON:00004500 ice cream
+subject	foodb.food:FOOD00626	Honey	2	FOODON:00001178 honey food product | FOODON:03301024 honey (raw)
+subject	foodb.food:FOOD00628	Vinegar	2	FOODON:00001073 vinegar food product | FOODON:03301705 vinegar
+subject	foodb.food:FOOD00634	Nougat	2	FOODON:03316274 nougat product | FOODON:03316438 nougat
+subject	foodb.food:FOOD00637	Pizza	2	FOODON:00003928 pizza | FOODON:03310775 pizza food product
+subject	foodb.food:FOOD00641	Pastry	2	FOODON:00001212 pastry food product | FOODON:00005804 pastry
+subject	foodb.food:FOOD00643	Chewing gum	2	FOODON:00001723 chewing gum food product | FOODON:03310643 chewing gum
+subject	foodb.food:FOOD00650	Cream	3	FOODON:00001216 cream food product | FOODON:00005747 cream (liquid) | FOODON:03310908 cream (raw)
+subject	foodb.food:FOOD00651	Sugar	2	FOODON:03316271 sugar product | FOODON:03420108 sugar
+subject	foodb.food:FOOD00653	Meatball	2	FOODON:03303566 meatball (raw) | FOODON:03317284 meatball
+subject	foodb.food:FOOD00687	Chocolate	2	FOODON:00001280 chocolate food product | FOODON:03307240 chocolate
+subject	foodb.food:FOOD00691	Kefir	2	FOODON:00001086 kefir food product | FOODON:03310290 kefir
+subject	foodb.food:FOOD00694	Soy sauce	2	FOODON:00001235 soy sauce food product | FOODON:03301115 soy sauce (proteolytic fermentation)
+subject	foodb.food:FOOD00695	Miso	2	FOODON:00001070 miso food product | FOODON:00003208 miso
+subject	foodb.food:FOOD00696	Tofu	3	FOODON:00004697 tofu | FOODON:00005438 tofu (raw) | FOODON:03309664 tofu food product
+subject	foodb.food:FOOD00705	Hamburger	2	FOODON:00002737 beef hamburger (dish) | FOODON:03317337 ground beef patty
+subject	foodb.food:FOOD00711	Processed cheese	4	FOODON:00001229 processed cheese food product | FOODON:03304337 cheese (processed) | FOODON:03315641 cheese food processed | FOODON:03317214 cheese product (processed)
+subject	foodb.food:FOOD00712	Salad	2	FOODON:00002219 salad food product | FOODON:03316042 salad
+subject	foodb.food:FOOD00725	Gelatin dessert	2	FOODON:00001899 gelatin dessert food product | FOODON:03305342 gelatin dessert
+subject	foodb.food:FOOD00734	Pudding	2	FOODON:00002178 pudding food product | FOODON:03301660 pudding
+subject	foodb.food:FOOD00738	Sake	2	FOODON:00001076 sake food product | FOODON:03301670 sake
+subject	foodb.food:FOOD00740	Couscous	2	FOODON:00005532 couscous | FOODON:03303207 couscous (dried)
+subject	foodb.food:FOOD00759	Macaroni and cheese	2	FOODON:00002960 macaroni and cheese | FOODON:03306275 macaroni and cheese (prepared)
+subject	foodb.food:FOOD00761	Horned melon	2	FOODON:00003191 horned melon (raw) | FOODON:00003658 horned melon
+subject	foodb.food:FOOD00764	Relish	2	FOODON:00002198 relish food product | FOODON:03304648 relish
+subject	foodb.food:FOOD00766	Fruit salad	2	FOODON:00001891 fruit salad food product | FOODON:03305148 fruit salad
+subject	foodb.food:FOOD00774	Cupuaçu	2	FOODON:00003195 cupuaçu fruit (raw) | FOODON:00003221 cupuaçu fruit food product
+subject	foodb.food:FOOD00779	Cooking oil	2	FOODON:03302653 cooking oil | FOODON:03310387 edible oil
+subject	foodb.food:FOOD00780	Pie crust	2	FOODON:03000557 pie crust (raw) | FOODON:03306773 pie crust
+subject	foodb.food:FOOD00782	Pie	2	FOODON:00002114 pie food product | FOODON:00002476 pie
+subject	foodb.food:FOOD00789	Naranjilla	2	FOODON:00003688 naranjilla | FOODON:03305319 naranjilla (raw)
+subject	foodb.food:FOOD00798	Evaporated milk	2	FOODON:00001085 evaporated milk food product | FOODON:03301505 evaporated milk
+subject	foodb.food:FOOD00799	Flour	3	FOODON:00001056 flour food product | FOODON:00004510 flour | FOODON:03315395 flour product
+subject	foodb.food:FOOD00808	Wheat bread	2	FOODON:00002351 wheat bread food product | FOODON:03302200 wheat bread
+subject	foodb.food:FOOD00822	Vegetable juice	2	FOODON:03301444 vegetable juice food product | FOODON:03315148 vegetable juice
+subject	foodb.food:FOOD00824	Soft drink	2	FOODON:00002253 soft drink food product | FOODON:03310815 soft drink
+subject	foodb.food:FOOD00825	Frozen yogurt	2	FOODON:00001881 frozen yogurt food product | FOODON:03307445 frozen yogurt
+subject	foodb.food:FOOD00840	Fudge	2	FOODON:00001893 fudge food product | FOODON:03301728 fudge
+subject	foodb.food:FOOD00843	Margarine	3	FOODON:00002022 margarine food product | FOODON:03301672 margarine | FOODON:03317356 margarine (dietary)
+subject	foodb.food:FOOD00851	Cabbage	3	FOODON:00001016 cabbage food product | FOODON:00003406 cabbage head | FOODON:03301326 cabbage head (raw)
+subject	foodb.food:FOOD00853	Mushrooms	3	FOODON:00002434 mushroom food product | FOODON:00003528 mushroom fruitbody | FOODON:03301303 mushroom fruitbody (raw)
+subject	foodb.food:FOOD00862	Crustaceans	2	FOODON:00001792 crustacean food product | FOODON:03301088 crustacean (raw)
+subject	foodb.food:FOOD00869	Nuts	4	FOODON:00001172 nut food product | FOODON:00003564 nut (raw) | FOODON:03303171 nut | FOODON:03306632 nut (whole or pieces)
+subject	foodb.food:FOOD00870	Beverages	2	FOODON:00003202 beverage (liquid) | FOODON:03301977 beverage food product
+subject	foodb.food:FOOD00871	Fruits	2	FOODON:03304644 fruit (raw) | FOODON:03315615 fruit food product
+subject	foodb.food:FOOD00873	Root vegetables	3	FOODON:00003572 root vegetable | FOODON:03301561 root vegetable (raw) | FOODON:03317076 root vegetable product
+subject	foodb.food:FOOD00877	Green bell pepper	2	FOODON:00001935 green bell pepper food product | FOODON:03306726 sweet green bell pepper (raw)
+subject	foodb.food:FOOD00880	Red bell pepper	2	FOODON:00002191 red bell pepper food product | FOODON:03315874 red bell pepper (raw)
+subject	foodb.food:FOOD00883	Green bean	3	FOODON:00001934 green bean food product | FOODON:00004236 green bean pod (raw) | FOODON:03305806 green bean pod
+subject	foodb.food:FOOD00884	Saskatoon berry	2	FOODON:00003007 saskatoon berry | FOODON:00004631 saskatoon berry (raw)
+subject	foodb.food:FOOD00906	Blackberry	2	FOODON:00003487 blackberry | FOODON:03301236 blackberry (raw)
+subject	foodb.food:FOOD00935	Cheddar Cheese	2	FOODON:00001027 cheddar cheese food product | FOODON:03302458 cheddar cheese
+subject	foodb.food:FOOD00948	Monterey Jack cheese	2	FOODON:00004235 Monterey Jack cheese product | FOODON:03302918 Monterey Jack cheese (pasteurized)
+subject	foodb.food:FOOD00949	Swiss cheese	2	FOODON:00001032 swiss cheese food product | FOODON:03303659 swiss cheese
+subject	foodb.food:FOOD00952	Clam	2	FOODON:00001291 clam food product | FOODON:03301153 clam (raw)
+subject	foodb.food:FOOD00955	Jalapeno pepper	3	FOODON:00001976 jalapeno pepper food product | FOODON:00003494 jalapeno pepper | FOODON:03000023 jalapeno pepper (raw)
+subject	foodb.food:FOOD00958	Plantain	2	FOODON:00003784 plantain | FOODON:03310126 plantain (raw)
+subject	foodb.food:FOOD00959	Clementine	2	FOODON:00003656 clementine | FOODON:03303079 clementine (raw)
+subject	foodb.food:FOOD00961	White onion	2	FOODON:00003349 white onion (raw) | FOODON:00003518 white onion
+subject	foodb.food:FOOD00962	Red onion	2	FOODON:00003515 red onion (raw) | FOODON:00003516 red onion
+subject	foodb.food:FOOD00963	Green onion	3	FOODON:00002695 scallion food product | FOODON:00003697 scallion | FOODON:03311340 scallion (raw)
+subject	foodb.food:FOOD00965	Red grape	2	FOODON:00003778 red grape | FOODON:03311298 red grape (raw)
+subject	foodb.food:FOOD00972	Acorn squash	2	FOODON:00003599 acorn squash | FOODON:03315223 acorn squash (raw)
