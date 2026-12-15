@@ -103,3 +103,30 @@ def test_set_decision_moves_rows_and_records_why(tmp_path):
         set_decision(d, "foodon:00003477", "umls:C0003639", "exact", "not decided yet")
     with pytest.raises(ValueError, match="decision must be one of"):
         set_decision(d, "foodon:00003476", "umls:C0003638", "maybe", "x")
+
+
+def test_app_broad_and_narrow_buttons_store_sssom_meaning(tmp_path):
+    # The buttons are labelled "<source> is broader / narrower than <object>"; in SSSOM "A skos:broadMatch B" means B
+    # is broader, so "source is broader" must be stored as skos:narrowMatch.
+    d = make_curation(tmp_path)
+    app = build_app(d, ORCID, "http://127.0.0.1:1")
+    client = app.test_client()
+    home = client.get("/").get_data(as_text=True)
+    assert "(source) is broader than" in home
+    records = {m.subject.identifier: r for r, m in app.config["controller"]._predictions.items()}
+    client.get(f"/mark/{records['00003476'].curie}/BROAD")
+    client.get(f"/mark/{records['00003477'].curie}/NARROW")
+    stored = {m.subject_id: m.predicate_id for m in read_sssom(d / "positive.sssom.tsv")[1]}
+    assert stored == {"foodon:00003476": "skos:narrowMatch", "foodon:00003477": "skos:broadMatch"}
+
+
+def test_set_decision_broad_means_subject_is_broader(tmp_path):
+    from artisanal_concords.curate import set_decision
+
+    d = make_curation(tmp_path)
+    app = build_app(d, ORCID, "http://127.0.0.1:1")
+    record = next(r for r, m in app.config["controller"]._predictions.items() if m.subject.identifier == "00003476")
+    app.test_client().get(f"/mark/{record.curie}/correct")
+    set_decision(d, "foodon:00003476", "umls:C0003638", "broad", "subject is broader")
+    (row,) = read_sssom(d / "positive.sssom.tsv")[1]
+    assert row.predicate_id == "skos:narrowMatch"
