@@ -102,7 +102,8 @@ unique-prefix rules.
 ### Only exact matches reach Babel
 
 The curation app's close, broad and narrow buttons record useful information in `positive.sssom.tsv`, but only
-`skos:exactMatch` rows justified `semapv:ManualMappingCuration` are released.
+`skos:exactMatch` rows justified `semapv:ManualMappingCuration` are released. Broad and narrow rows follow SSSOM's direction ("A
+skos:broadMatch B": B is broader); see the food README for how the app's reversed storage was corrected.
 
 ### UMLS names are committed
 

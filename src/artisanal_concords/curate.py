@@ -28,14 +28,21 @@ def curation_converter(directory: str | Path) -> curies.Converter:
     return curies.Converter.from_prefix_map({**BUILTIN_PREFIXES, **config["curie_map"]})
 
 
+# SSSOM Curator's broad and narrow buttons are labelled "<source> is broader / narrower than <object>", but a click
+# stores skos:broadMatch / skos:narrowMatch, which in SSSOM say the reverse ("A skos:broadMatch B": B is broader). The
+# labels are what the curator decides by, so build_app swaps the two marks before the app stores them.
+SWAPPED_MARKS = {"BROAD": "NARROW", "NARROW": "BROAD"}
+
+
 def build_app(directory: str | Path, orcid: str, resolver_base: str):
-    """The curation app (a Flask app) for ``directory``, saving each decision as it's made."""
+    """The curation app (a Flask app) for ``directory``, saving each decision as it's made, and storing its broad and
+    narrow buttons with the meaning their labels give (``SWAPPED_MARKS``)."""
     from curies import NamableReference
     from sssom_curator.repository import Repository
     from sssom_curator.web import get_app
 
     repository = Repository.from_path(Path(directory) / "sssom-curator.json")
-    return get_app(
+    app = get_app(
         repository=repository,
         converter=curation_converter(directory),
         user=NamableReference(prefix="orcid", identifier=orcid),
@@ -44,6 +51,14 @@ def build_app(directory: str | Path, orcid: str, resolver_base: str):
         footer=repository.web_footer,
         eager_persist=True,
     )
+    controller = app.config["controller"]
+    store = controller.mark
+
+    def mark(reference, mark, authors):
+        return store(reference, SWAPPED_MARKS.get(mark, mark), authors=authors)
+
+    controller.mark = mark
+    return app
 
 
 def run(
@@ -73,13 +88,13 @@ def run(
         resolver.shutdown()
 
 
-# Decisions set_decision() can record, as (file, predicate, predicate_modifier). broad and narrow follow the curation
-# app's own convention, which its buttons label "source is broader / narrower than object" and store as
-# skos:broadMatch / skos:narrowMatch, so corrections are stored the same way as decisions made in the app.
+# Decisions set_decision() can record, as (file, predicate, predicate_modifier). "broad" means the subject is broader
+# than the object ("cassava is broader than tapioca"), which SSSOM writes subject skos:narrowMatch object: in SSSOM, as
+# in SKOS, "A skos:broadMatch B" says B is the broader one. "narrow" is the reverse.
 DECISIONS = {
     "exact": ("positive.sssom.tsv", "skos:exactMatch", ""),
-    "broad": ("positive.sssom.tsv", "skos:broadMatch", ""),
-    "narrow": ("positive.sssom.tsv", "skos:narrowMatch", ""),
+    "broad": ("positive.sssom.tsv", "skos:narrowMatch", ""),
+    "narrow": ("positive.sssom.tsv", "skos:broadMatch", ""),
     "close": ("positive.sssom.tsv", "skos:closeMatch", ""),
     "related": ("positive.sssom.tsv", "skos:relatedMatch", ""),
     "reject": ("negative.sssom.tsv", "skos:exactMatch", "Not"),

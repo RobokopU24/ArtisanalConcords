@@ -58,6 +58,12 @@ Commit curation in batches on a branch and open a pull request; CI runs the chec
 Only the app's thumbs-up (`skos:exactMatch`) reaches Babel. Its close, broad and narrow buttons record useful
 information but are left out of the release, since Babel merges only equivalences.
 
+The broad and narrow buttons mean what their labels say ("<source> is broader than <object>"). SSSOM Curator itself
+stores each as the opposite predicate, since in SSSOM "A skos:broadMatch B" says B is broader; `artisanal-curate`
+corrects this (`SWAPPED_MARKS` in `src/artisanal_concords/curate.py`), and `artisanal-decide broad` likewise means the
+subject is broader and stores `skos:narrowMatch`. The 326 broad and narrow decisions made before the fix were swapped
+on 2026-12-15; each says so in its comment.
+
 Predictions are ranked by `confidence`, which is a ranking score, not a probability: FoodOn food-product classes,
 unambiguous matches and agreement between tools rank highest (`artisanal_concords.food`). Each row's `comment` says
 how many candidates its subject and object have and which FoodOn branch the class is in.

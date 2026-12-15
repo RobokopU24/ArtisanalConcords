@@ -99,7 +99,11 @@ def decide_main(argv: list[str] | None = None) -> int:
     parser.add_argument("directory")
     parser.add_argument("subject", help="subject CURIE as the decision files write it, e.g. foodon:03301441")
     parser.add_argument("object")
-    parser.add_argument("decision", choices=sorted(DECISIONS))
+    parser.add_argument(
+        "decision",
+        choices=sorted(DECISIONS),
+        help="exact, broad (subject broader than object), narrow (subject narrower), close, related or reject",
+    )
     parser.add_argument("--comment", required=True, help="why the decision changed")
     args = parser.parse_args(argv)
     old = set_decision(args.directory, args.subject, args.object, args.decision, args.comment)
