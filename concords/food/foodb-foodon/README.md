@@ -25,6 +25,9 @@ Three tools, merged into one row per pair. A row's `mapping_tool` names every to
   and never a source of accepted rows. Its method isn't documented, so its rows are justified
   `semapv:UnspecifiedMatching`.
 - **Name match.** The FooDB name and scientific name, matched against FoodOn labels and exact synonyms.
+  Pairs that miss are tried again with the looser key described in foodon-umls's README (`artisanal-loose`), which
+  reaches FoodOn's "X food product" classes ("Bluefish" → "bluefish food product"). It added 352 predictions after
+  the first pass.
 - **Taxon chaining.** FooDB's `ncbi_taxonomy_id`, followed to FoodOn food products that FoodOn ties to that taxon
   ("in taxon", "derives from"). A taxon with more than 3 such products ("apricot": raw, dried, jam, nectar, ...) can't
   say which one a FooDB food means, so its taxon-only candidates are dropped. It still raises the rank of candidates

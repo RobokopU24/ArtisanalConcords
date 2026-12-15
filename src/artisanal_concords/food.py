@@ -16,7 +16,7 @@ import dataclasses
 import re
 from collections import defaultdict
 
-from artisanal_concords.candidates import lexical_candidates
+from artisanal_concords.candidates import LOOSE_TOOL, lexical_candidates, loose_candidates
 from artisanal_concords.curation import merge_candidates
 from artisanal_concords.sources.foodb import FoodbFood
 from artisanal_concords.sources.foodon import FoodOn
@@ -27,6 +27,10 @@ from artisanal_concords.sssom import Mapping
 FOOD_BRANCHES = frozenset({"food_product", "food_material"})
 # How much a candidate's FoodOn branch counts toward rank: a food product is the more specific food classification.
 BRANCH_WEIGHT = {"food_product": 1.0, "food_material": 0.7}
+
+# Rank factor for a candidate only the loose name key found: such matches are more often wrong ("milk chocolate" /
+# "chocolate milk" share a key), so they come after exact matches of the same standing.
+LOOSE_ONLY_WEIGHT = 0.6
 
 FOODMAPR_TOOL = "FoodMapr"
 TAXON_TOOL = "artisanal-taxon"
@@ -67,11 +71,14 @@ def food_names(foodon: FoodOn) -> list[tuple[str, str]]:
     return [(c, name) for c, name in foodon.names if foodon.branch[c] in FOOD_BRANCHES]
 
 
-def _rank(branch: str, n_partners: int, n_tools: int) -> float:
-    """Ranking score in (0, 1]: branch weight, discounted for ambiguity, raised for agreement between tools."""
+def _rank(branch: str, n_partners: int, tools: str) -> float:
+    """Ranking score in (0, 1]: branch weight, discounted for ambiguity and for a loose-only match, raised for
+    agreement between tools (``tools`` is a row's ``mapping_tool``, tools joined by ``+``)."""
+    n_tools = len(tools.split("+"))
     ambiguity = 1.0 / n_partners
     agreement = min(1.0, 0.6 + 0.2 * n_tools)
-    return round(BRANCH_WEIGHT[branch] * ambiguity * agreement, 3)
+    loose_only = LOOSE_ONLY_WEIGHT if tools == LOOSE_TOOL else 1.0
+    return round(BRANCH_WEIGHT[branch] * ambiguity * agreement * loose_only, 3)
 
 
 def _partner_counts(rows: list[Mapping]) -> tuple[dict[str, int], dict[str, int]]:
@@ -83,11 +90,13 @@ def _partner_counts(rows: list[Mapping]) -> tuple[dict[str, int], dict[str, int]
 
 
 def predict_foodon_umls(foodon: FoodOn, umls: UmlsConcepts) -> tuple[list[Mapping], list[Mapping]]:
-    """FoodOn class (subject) -> UMLS food concept (object), by exact normalized name. Returns ``(kept, dropped)``.
+    """FoodOn class (subject) -> UMLS food concept (object), by name. Returns ``(kept, dropped)``.
 
-    UMLS names include every English atom of the concept, so a match through its MeSH or NCIt name counts. The object
-    label is the concept's UMLS preferred name. Rows where a flavor or extract word is on one side only
-    (``one_sided_word()``) are dropped, with the word in their comment, so a generator can list them.
+    Candidates come from the exact name key and, for pairs it misses, the loose key (``candidates.loose_key``); each
+    row's ``mapping_tool`` says which. UMLS names include every English atom of the concept, so a match through its
+    MeSH or NCIt name counts. The object label is the concept's UMLS preferred name. Rows where a flavor or extract
+    word is on one side only (``one_sided_word()``) are dropped, with the word in their comment, so a generator can
+    list them.
     """
     names = food_names(foodon)
     names_by_class = defaultdict(list)
@@ -95,7 +104,9 @@ def predict_foodon_umls(foodon: FoodOn, umls: UmlsConcepts) -> tuple[list[Mappin
         names_by_class[c].append(name)
 
     kept, dropped = [], []
-    for m in lexical_candidates(names, umls.names, foodon.labels, umls.labels):
+    candidates = lexical_candidates(names, umls.names, foodon.labels, umls.labels)
+    candidates += loose_candidates(names, umls.names, foodon.labels, umls.labels)
+    for m in candidates:
         word = one_sided_word(names_by_class[m.subject_id], m.object_label)
         if word:
             dropped.append(dataclasses.replace(m, comment=f"dropped: '{word}' on one side only"))
@@ -110,10 +121,10 @@ def predict_foodon_umls(foodon: FoodOn, umls: UmlsConcepts) -> tuple[list[Mappin
         ranked.append(
             dataclasses.replace(
                 m,
-                confidence=_rank(branch, max(n_objects, n_subjects), 1),
+                confidence=_rank(branch, max(n_objects, n_subjects), m.mapping_tool),
                 comment=(
                     f"subject matches {n_objects} object(s); object matches {n_subjects} subject(s); "
-                    f"FoodOn branch: {branch}"
+                    f"FoodOn branch: {branch}" + ("; loose name match" if m.mapping_tool == LOOSE_TOOL else "")
                 ),
             )
         )
@@ -127,6 +138,7 @@ def predict_foodb_foodon(
 
     - FoodMapr's existing mappings;
     - exact normalized name match of the FooDB name and scientific name against FoodOn labels and exact synonyms;
+    - loose name match (``candidates.loose_key``) of the same names, for pairs the exact key misses;
     - taxon chaining: the FooDB food's NCBITaxon to FoodOn food-product classes that FoodOn ties to that taxon.
 
     FoodMapr pairs pointing at a FoodOn class not loaded (deprecated, or a mirror class) or outside ``FOOD_BRANCHES``
@@ -155,6 +167,10 @@ def predict_foodb_foodon(
         dataclasses.replace(m, comment="")
         for m in lexical_candidates(foodb_names, food_names(foodon), labels, foodon.labels)
     ]
+    loose = [
+        dataclasses.replace(m, comment="")
+        for m in loose_candidates(foodb_names, food_names(foodon), labels, foodon.labels)
+    ]
 
     products_by_taxon = defaultdict(set)
     for c, taxa in foodon.taxa.items():
@@ -177,7 +193,7 @@ def predict_foodb_foodon(
         for obj in sorted(products_by_taxon.get(food.ncbi_taxon, ()))
     ]
 
-    merged = merge_candidates(foodmapr, lexical, taxon)
+    merged = merge_candidates(foodmapr, lexical, loose, taxon)
     taxon_only_count = defaultdict(int)
     for m in merged:
         if m.mapping_tool == TAXON_TOOL:
@@ -198,7 +214,7 @@ def predict_foodb_foodon(
         ranked.append(
             dataclasses.replace(
                 m,
-                confidence=_rank(branch, n_partners, len(m.mapping_tool.split("+"))),
+                confidence=_rank(branch, n_partners, m.mapping_tool),
                 comment=f"{note}; {m.comment}" if m.comment else note,
             )
         )

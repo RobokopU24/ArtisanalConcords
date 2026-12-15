@@ -61,3 +61,25 @@ def test_cli_fails_and_lists_problems(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "names no author_id or reviewer_id" in out
     assert "object prefix 'B' is outside the set's scope" in out
+
+
+def test_loose_key():
+    from artisanal_concords.candidates import loose_key
+
+    assert loose_key("Fresh fruit") == loose_key("fruit (fresh)") == "fresh fruit"
+    assert loose_key("haddock food product") == loose_key("Haddock (substance)") == loose_key("Haddock - dietary")
+    assert loose_key("Blueberries") == loose_key("blueberry")
+    assert loose_key("tomatoes") == "tomato"
+    assert loose_key("grass") == "grass"
+    assert loose_key("raw food") == ""  # nothing left to match on
+
+
+def test_loose_candidates_skip_exact_pairs():
+    from artisanal_concords.candidates import LOOSE_TOOL, loose_candidates
+
+    subjects = [("FOODON:1", "haddock food product"), ("FOODON:2", "naan")]
+    objects = [("UMLS:C1", "Haddock (substance)"), ("UMLS:C2", "naan"), ("UMLS:C3", "Haddock - dietary")]
+    rows = loose_candidates(subjects, objects)
+    assert [(m.subject_id, m.object_id) for m in rows] == [("FOODON:1", "UMLS:C1"), ("FOODON:1", "UMLS:C3")]
+    assert all(m.mapping_tool == LOOSE_TOOL for m in rows)  # "naan" matches exactly, so isn't repeated here
+    assert rows[0].comment == "subject matches 2 object(s); object matches 1 subject(s)"
