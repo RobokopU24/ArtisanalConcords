@@ -1,5 +1,6 @@
 import json
 
+import pytest
 import yaml
 
 from artisanal_concords.curate import build_app, curation_converter
@@ -75,3 +76,30 @@ def test_app_saves_each_decision_immediately(tmp_path):
         ("foodon:00003476", "umls:C0003638", f"orcid:{ORCID}")
     ]
     assert [m.subject_id for m in read_sssom(d / "predictions.sssom.tsv")[1]] == ["foodon:00003477"]
+
+
+def test_set_decision_moves_rows_and_records_why(tmp_path):
+    from artisanal_concords.curate import set_decision
+
+    d = make_curation(tmp_path)
+    app = build_app(d, ORCID, "http://127.0.0.1:1")
+    controller = app.config["controller"]
+    record = next(r for r, m in controller._predictions.items() if m.subject.identifier == "00003476")
+    app.test_client().get(f"/mark/{record.curie}/correct")
+
+    assert set_decision(d, "foodon:00003476", "umls:C0003638", "reject", "not the same") == "skos:exactMatch"
+    assert read_sssom(d / "positive.sssom.tsv")[1] == []
+    (row,) = read_sssom(d / "negative.sssom.tsv")[1]
+    assert (row.predicate_id, row.predicate_modifier) == ("skos:exactMatch", "Not")
+    assert row.comment == "changed from skos:exactMatch: not the same"
+    assert row.author_id == f"orcid:{ORCID}"
+
+    assert set_decision(d, "foodon:00003476", "umls:C0003638", "related", "x") == "skos:exactMatch Not"
+    (row,) = read_sssom(d / "positive.sssom.tsv")[1]
+    assert (row.predicate_id, row.predicate_modifier) == ("skos:relatedMatch", "")
+    assert read_sssom(d / "negative.sssom.tsv")[1] == []
+
+    with pytest.raises(ValueError, match="expected one decision"):
+        set_decision(d, "foodon:00003477", "umls:C0003639", "exact", "not decided yet")
+    with pytest.raises(ValueError, match="decision must be one of"):
+        set_decision(d, "foodon:00003476", "umls:C0003638", "maybe", "x")
