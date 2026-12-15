@@ -3,6 +3,8 @@ name: foodon-umls
 title: FoodOn to UMLS food concepts
 description: >-
   Hand-curated exact matches from FoodOn food classes to UMLS concepts of semantic type T168 (Food), for Babel.
+# Curators, as ORCIDs; a release lists them as its creator_id.
+creators: [orcid:0000-0002-9491-7674]
 # Stable id of the released set; the release file is served at this URL from main.
 mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/release/foodon-umls.sssom.tsv
 # CC BY 4.0, matching FoodOn's license, since rows carry FoodOn labels.

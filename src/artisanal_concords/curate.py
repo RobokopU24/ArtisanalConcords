@@ -71,3 +71,74 @@ def run(
         uvicorn.run(server, host=host, port=port)
     finally:
         resolver.shutdown()
+
+
+# Decisions set_decision() can record, as (file, predicate, predicate_modifier). broad and narrow follow the curation
+# app's own convention, which its buttons label "source is broader / narrower than object" and store as
+# skos:broadMatch / skos:narrowMatch, so corrections are stored the same way as decisions made in the app.
+DECISIONS = {
+    "exact": ("positive.sssom.tsv", "skos:exactMatch", ""),
+    "broad": ("positive.sssom.tsv", "skos:broadMatch", ""),
+    "narrow": ("positive.sssom.tsv", "skos:narrowMatch", ""),
+    "close": ("positive.sssom.tsv", "skos:closeMatch", ""),
+    "related": ("positive.sssom.tsv", "skos:relatedMatch", ""),
+    "reject": ("negative.sssom.tsv", "skos:exactMatch", "Not"),
+}
+
+
+def resort(directory: str | Path, filename: str) -> None:
+    """Rewrite one decision file in SSSOM Curator's canonical order, with the app's own writer."""
+    from sssom_curator.constants import insert
+
+    insert(
+        path=Path(directory) / filename,
+        converter=curation_converter(directory),
+        include_mappings=[],
+        exclude_columns=["record_id", "predicate_label"],
+    )
+
+
+def set_decision(directory: str | Path, subject_id: str, object_id: str, decision: str, comment: str) -> str:
+    """Change the decision on one already-decided pair (working prefixes, e.g. ``foodon:03301441``).
+
+    The app has no undo, so this is how a saved decision is corrected. The row keeps its labels and author; its
+    predicate, modifier and file follow ``DECISIONS``, its date becomes today's, and ``comment`` records why, after the
+    old decision. Raises ValueError for an unknown decision or a pair with no decision. Returns the old predicate.
+    """
+    import dataclasses
+    import datetime
+
+    from artisanal_concords.curation import DECISION_FILES
+    from artisanal_concords.sssom import read_sssom, write_sssom
+
+    if decision not in DECISIONS:
+        raise ValueError(f"decision must be one of {sorted(DECISIONS)}, not {decision!r}")
+    directory = Path(directory)
+    files = {f: read_sssom(directory / f) for f in DECISION_FILES}
+    found = [
+        (f, m) for f, (_, rows) in files.items() for m in rows if (m.subject_id, m.object_id) == (subject_id, object_id)
+    ]
+    if len(found) != 1:
+        raise ValueError(f"{subject_id} -> {object_id}: expected one decision, found {len(found)}")
+    old_file, old = found[0]
+    old_call = f"{old.predicate_id}{' Not' if old.predicate_modifier == 'Not' else ''}"
+    target, predicate, modifier = DECISIONS[decision]
+    extra = tuple((k, v) for k, v in old.extra if k != "mapping_date") + (
+        ("mapping_date", datetime.date.today().isoformat()),
+    )
+    new = dataclasses.replace(
+        old,
+        predicate_id=predicate,
+        predicate_modifier=modifier,
+        mapping_justification="semapv:ManualMappingCuration",
+        comment=f"changed from {old_call}: {comment}",
+        extra=extra,
+    )
+    for f in {old_file, target}:
+        metadata, rows = files[f]
+        rows = [m for m in rows if m is not old]
+        if f == target:
+            rows.append(new)
+        write_sssom(directory / f, metadata, rows, sort=False)
+        resort(directory, f)
+    return old_call

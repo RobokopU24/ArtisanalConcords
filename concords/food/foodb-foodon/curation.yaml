@@ -2,7 +2,9 @@
 name: foodb-foodon
 title: FooDB foods to FoodOn
 description: >-
-  Hand-curated exact matches from FooDB foods to FoodOn food classes, for Babel.
+  Hand-curated exact matches from FooDB foods to FoodOn food classes, for Babel. FooDB names are carried as labels; FooDB is free to use, but commercial use of its data needs its authors' permission (https://foodb.ca).
+# Curators, as ORCIDs; a release lists them as its creator_id.
+creators: [orcid:0000-0002-9491-7674]
 mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodb-foodon/release/foodb-foodon.sssom.tsv
 # CC BY 4.0, matching FoodOn's license, since rows carry FoodOn labels. FooDB names are also carried; FooDB is free
 # for non-commercial use with attribution.

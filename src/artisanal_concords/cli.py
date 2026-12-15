@@ -4,6 +4,7 @@
 - ``artisanal-status DIR...``: row counts for each curation directory.
 - ``artisanal-release DIR [--version V]``: build a curation's release file from its accepted rows.
 - ``artisanal-publish DIR CLONE``: copy a release into a local clone of its publish target and commit on a branch.
+- ``artisanal-decide DIR SUBJECT OBJECT DECISION --comment WHY``: change the decision on one already-decided pair.
 - ``artisanal-curate DIR --orcid ORCID``: run SSSOM Curator's web app on a curation, saving each decision as it's
   made (``curate.py``), with links going through the local resolver (``resolver.py``).
 """
@@ -87,6 +88,22 @@ def curate_main(argv: list[str] | None = None) -> int:
         run(args.directory, args.orcid, args.port, args.resolver_port, open_browser=not args.no_open)
     except KeyboardInterrupt:
         pass
+    return 0
+
+
+def decide_main(argv: list[str] | None = None) -> int:
+    """``artisanal-decide``."""
+    from artisanal_concords.curate import DECISIONS, set_decision
+
+    parser = argparse.ArgumentParser(description="Change the decision on one already-decided pair.")
+    parser.add_argument("directory")
+    parser.add_argument("subject", help="subject CURIE as the decision files write it, e.g. foodon:03301441")
+    parser.add_argument("object")
+    parser.add_argument("decision", choices=sorted(DECISIONS))
+    parser.add_argument("--comment", required=True, help="why the decision changed")
+    args = parser.parse_args(argv)
+    old = set_decision(args.directory, args.subject, args.object, args.decision, args.comment)
+    print(f"{args.subject} -> {args.object}: {old} -> {args.decision}")
     return 0
 
 

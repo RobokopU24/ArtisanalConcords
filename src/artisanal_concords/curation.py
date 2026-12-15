@@ -212,18 +212,31 @@ def status(directory: str | Path) -> dict[str, int]:
     return counts
 
 
+# Comments that prediction code writes for the curator (ambiguity counts, which tools found a pair). They help rank
+# and review predictions but say nothing about the mapping, so a release drops them; a curator's own comment, such as
+# the "changed from ..." note artisanal-decide writes, is kept.
+PREDICTION_NOTE_PREFIXES = ("subject matches ", "tools: ")
+
+
+def curator_comment(comment: str) -> str:
+    """``comment`` if a curator wrote it, or "" for a prediction note (``PREDICTION_NOTE_PREFIXES``)."""
+    return "" if comment.startswith(PREDICTION_NOTE_PREFIXES) else comment
+
+
 def release(directory: str | Path, version: str | None = None) -> Path:
     """Build ``release/<name>.sssom.tsv`` from the accepted rows, after every check passes.
 
     Only ``checks.released()`` rows are written, with CURIEs converted to Babel's prefixes. The blocking checks run
     on those rows with the curation's declared scope; any problem raises ValueError listing all of them, and nothing
     is written. Identifiers with more than one accepted partner don't block: they are listed in
-    ``release/<name>.multi-partner.tsv`` beside the release. ``version`` defaults to today's date.
+    ``release/<name>.multi-partner.tsv`` beside the release. ``version`` defaults to today's date. Prediction notes are
+    dropped from comments (``curator_comment``), and ``curation.yaml``'s ``creators`` become the set's ``creator_id``.
     """
     directory = Path(directory)
     config = load_curation(directory)
     rows = [
-        convert_prefixes(m, config["babel_prefixes"]) for m in released(read_decisions(directory)["positive.sssom.tsv"])
+        dataclasses.replace(convert_prefixes(m, config["babel_prefixes"]), comment=curator_comment(m.comment))
+        for m in released(read_decisions(directory)["positive.sssom.tsv"])
     ]
     metadata = {
         "mapping_set_id": config["mapping_set_id"],
@@ -234,6 +247,8 @@ def release(directory: str | Path, version: str | None = None) -> Path:
     }
     if config.get("description"):
         metadata["mapping_set_description"] = config["description"]
+    if config.get("creators"):
+        metadata["creator_id"] = list(config["creators"])
     problems = check_mapping_set(metadata, rows, config["subject_prefixes"], config["object_prefixes"])
     if problems:
         raise ValueError(f"{directory}: release blocked by {len(problems)} problem(s):\n  " + "\n  ".join(problems))

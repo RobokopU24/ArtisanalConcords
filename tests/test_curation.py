@@ -256,3 +256,20 @@ def test_fill_labels_keeps_row_order(tmp_path):
     write_sssom(d / "positive.sssom.tsv", {}, [row("a:2", "b:2"), row("a:1", "b:1")], sort=False)
     fill_labels(d, {}, {"B:1": "one"})
     assert [m.subject_id for m in read_sssom(d / "positive.sssom.tsv")[1]] == ["a:2", "a:1"]
+
+
+def test_release_drops_prediction_notes_and_lists_creators(tmp_path):
+    d = make_curation(tmp_path, creators=["orcid:0000-0000-0000-0001"])
+    rows = [
+        row(
+            "a:1",
+            "b:1",
+            comment="subject matches 2 object(s); object matches 1 subject(s); FoodOn branch: food_product",
+        ),
+        row("a:2", "b:2", comment="tools: FoodMapr+artisanal-lexical; subject has 1 candidate(s)"),
+        row("a:3", "b:3", comment="changed from skos:broadMatch: same dish"),
+    ]
+    write_sssom(d / "positive.sssom.tsv", {}, rows)
+    metadata, out = read_sssom(release(d, version="v1"))
+    assert [m.comment for m in out] == ["", "", "changed from skos:broadMatch: same dish"]
+    assert metadata["creator_id"] == ["orcid:0000-0000-0000-0001"]
