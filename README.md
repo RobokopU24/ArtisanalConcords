@@ -26,7 +26,8 @@ Each curation is one pairwise mapping set in its own directory, grouped by domai
    committed in batches on a branch and merged by pull request.
 3. **Release.** `artisanal-release` writes `release/<name>.sssom.tsv` from the accepted rows, only if every check
    passes (declared scope, curator recorded, well-formed CURIEs, no duplicate rows), and lists every identifier with more
-   than one accepted partner in `release/<name>.multi-partner.tsv`. Babel pins a tag of this repo.
+   than one accepted partner in `release/<name>.multi-partner.tsv`. It drops prediction notes from comments,
+   keeping only curators' own, and lists `curation.yaml`'s `creators` as the set's `creator_id`. Babel pins a tag of this repo.
 4. **Publish.** `artisanal-publish` commits a release into a local clone of its target (a
    [mapping-commons](https://github.com/mapping-commons) repository), for a person to push and open a pull request.
 
