@@ -1,6 +1,6 @@
 #mapping_set_id: https://raw.githubusercontent.com/RobokopU24/ArtisanalConcords/main/concords/food/foodon-umls/release/foodon-umls.sssom.tsv
 #mapping_set_title: FoodOn to UMLS food concepts
-#mapping_set_version: '2026-12-15'
+#mapping_set_version: '2026-12-16'
 #license: https://creativecommons.org/licenses/by/4.0/
 #curie_map:
 #  skos: http://www.w3.org/2004/02/skos/core#
@@ -1022,7 +1022,6 @@ FOODON:03304046	curry sauce	skos:exactMatch	UMLS:C0453369	Curry sauce	semapv:Man
 FOODON:03304065	club soda	skos:exactMatch	UMLS:C3494195	Club Soda	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	club soda		2026-12-01
 FOODON:03304152	sesame oil	skos:exactMatch	UMLS:C0036845	sesame oil	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	sesame oil		2026-12-01
 FOODON:03304174	beef drippings	skos:exactMatch	UMLS:C0458147	Beef dripping	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	beef dripping		2026-12-15
-FOODON:03304296	sugar (beet)	skos:exactMatch	UMLS:C3811919	Sugar beet (substance)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	beet sugar		2026-12-15
 FOODON:03304315	confectioner's sugar	skos:exactMatch	UMLS:C0459824	Icing sugar	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	confectioner's sugar		2026-12-01
 FOODON:03304337	cheese (processed)	skos:exactMatch	UMLS:C0452792	Processed cheese (substance)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	cheese processed		2026-12-15
 FOODON:03304483	fish flour	skos:exactMatch	UMLS:C0016155	Fish Flour	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	fish flour		2026-12-01
@@ -1364,7 +1363,6 @@ FOODON:03312036	cheese sandwich	skos:exactMatch	UMLS:C0458586	Cheese sandwich	se
 FOODON:03312067	salami	skos:exactMatch	UMLS:C0452943	Salami	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	salami		2026-12-01
 FOODON:03312068	tea (decaffeinated)	skos:exactMatch	UMLS:C0681566	decaffeinated tea	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	decaffeinated tea		2026-12-15
 FOODON:03315013	snack food	skos:exactMatch	UMLS:C0453863	Snacks	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	snack food		2026-12-01
-FOODON:03315024	beet sugar	skos:exactMatch	UMLS:C3811919	Sugar beet (substance)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	beet sugar		2026-12-15
 FOODON:03315081	tea food product	skos:exactMatch	UMLS:C0039400	Tea	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	tea		2026-12-01
 FOODON:03315106	orange (fruit)	skos:exactMatch	UMLS:C0440277	Orange - fruit	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	fruit orange		2026-12-15
 FOODON:03315145	olive (ripe)	skos:exactMatch	UMLS:C2347034	Black olive (dietary)	semapv:ManualMappingCuration	orcid:0000-0002-9491-7674	olive ripe		2026-12-15

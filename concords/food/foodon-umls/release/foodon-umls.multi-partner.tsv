@@ -315,7 +315,7 @@ object	UMLS:C3159320	Cardamom	3	FOODON:00001683 cardamom food product | FOODON:0
 object	UMLS:C3267476	pear juice	2	FOODON:00002102 pear juice food product | FOODON:03301294 pear juice
 object	UMLS:C3489624	Soft Drinks	2	FOODON:00002253 soft drink food product | FOODON:03310815 soft drink
 object	UMLS:C3531069	carrot juice	2	FOODON:00001686 carrot juice food product | FOODON:03302213 carrot juice
-object	UMLS:C3811919	Sugar beet (substance)	5	FOODON:00002289 sugar beet food product | FOODON:00003412 sugar beet | FOODON:03302036 sugar beet (raw) | FOODON:03304296 sugar (beet) | FOODON:03315024 beet sugar
+object	UMLS:C3811919	Sugar beet (substance)	3	FOODON:00002289 sugar beet food product | FOODON:00003412 sugar beet | FOODON:03302036 sugar beet (raw)
 object	UMLS:C3812892	Anchovy - dietary	3	FOODON:00001589 anchovy food product | FOODON:03301918 anchovy (raw) | FOODON:03316282 anchovy
 object	UMLS:C3812895	Butternut (substance)	2	FOODON:00005348 butternut | FOODON:03302630 butternut (raw)
 object	UMLS:C3813728	Grouper (substance)	2	FOODON:00001938 grouper food product | FOODON:03308027 grouper (raw)
